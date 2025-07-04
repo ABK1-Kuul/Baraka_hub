@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState, useEffect } from 'react';
+import { useFormStatus } from 'react-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -12,7 +13,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Loader2, MessageSquareHeart } from 'lucide-react';
-import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 const AskImamSchema = z.object({
@@ -28,7 +28,7 @@ const initialState = {
 };
 
 export default function AskImamPage() {
-  const [state, formAction] = useFormState(askImamAction, initialState);
+  const [state, formAction] = useActionState(askImamAction, initialState);
   const { toast } = useToast();
 
   const form = useForm<AskImamFormValues>({
@@ -134,7 +134,7 @@ export default function AskImamPage() {
 
 // A new component to use the useFormStatus hook
 function SubmitButton() {
-    const { pending } = useFormState(askImamAction, initialState);
+    const { pending } = useFormStatus();
 
     return (
         <Button type="submit" disabled={pending} size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">

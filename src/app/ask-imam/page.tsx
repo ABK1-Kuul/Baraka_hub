@@ -47,7 +47,10 @@ export default function AskImamPage() {
         description: state.error,
       });
     }
-  }, [state.error, toast]);
+    if (state.data) {
+      form.reset();
+    }
+  }, [state, form, toast]);
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -61,7 +64,7 @@ export default function AskImamPage() {
 
         <Card className="bg-card">
           <Form {...form}>
-            <form action={formAction}>
+            <form action={formAction} onSubmit={form.handleSubmit(() => {})}>
               <CardHeader>
                 <CardTitle className="font-headline text-2xl text-accent">Your Question</CardTitle>
                 <CardDescription>
@@ -88,7 +91,7 @@ export default function AskImamPage() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Language of Question</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Select a language" />

@@ -52,6 +52,13 @@ export default function AskImamPage() {
     }
   }, [state, form, toast]);
 
+  const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    const isValid = await form.trigger();
+    if (!isValid) {
+      event.preventDefault();
+    }
+  };
+
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-3xl mx-auto">
@@ -64,7 +71,7 @@ export default function AskImamPage() {
 
         <Card className="bg-card">
           <Form {...form}>
-            <form action={formAction} onSubmit={form.handleSubmit(() => {})}>
+            <form action={formAction} onSubmit={handleFormSubmit}>
               <CardHeader>
                 <CardTitle className="font-headline text-2xl text-accent">Your Question</CardTitle>
                 <CardDescription>

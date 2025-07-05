@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -25,6 +26,12 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 
 export default function Footer() {
+  const [year, setYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Newsletter subscription logic would go here
@@ -66,7 +73,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t mt-8 pt-6 text-center text-sm text-foreground/60">
-          <p>&copy; {new Date().getFullYear()} Baraka Hub. All Rights Reserved.</p>
+          <p>&copy; {year || new Date().getFullYear()} Baraka Hub. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

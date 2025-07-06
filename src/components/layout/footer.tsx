@@ -73,7 +73,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t mt-8 pt-6 text-center text-sm text-foreground/60">
-          <p>&copy; {year} Baraka Hub. All Rights Reserved.</p>
+          <p>&copy; {year && `${year} `}Baraka Hub. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

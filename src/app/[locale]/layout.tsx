@@ -4,7 +4,7 @@ import { getMessages, getTranslations, unstable_setRequestLocale } from 'next-in
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
-import '../../globals.css';
+import '../globals.css';
 
 const locales = ['en', 'ar', 'am', 'om', 'so'];
 

@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
-import { useState } from 'react';
+import { Link, usePathname, useRouter } from '@/navigation';
+import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Globe, StarAndCrescent } from '@/components/icons';
@@ -11,17 +11,38 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useLocale, useTranslations } from 'next-intl';
 
 const navLinks = [
-  { href: '/archive', label: 'Archive' },
-  { href: '/education', label: 'Education' },
-  { href: '/community', label: 'Community' },
-  { href: '/multimedia', label: 'Multimedia' },
-  { href: '/ask-imam', label: 'Ask The Imam' },
+  { href: '/archive', labelKey: 'archive' },
+  { href: '/education', labelKey: 'education' },
+  { href: '/community', labelKey: 'community' },
+  { href: '/multimedia', labelKey: 'multimedia' },
+  { href: '/ask-imam', labelKey: 'askTheImam' },
 ];
 
 export default function Header() {
+  const t = useTranslations('Header');
+  const tLang = useTranslations('Languages');
   const [isSheetOpen, setSheetOpen] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
+  const locale = useLocale();
+  const [isPending, startTransition] = useTransition();
+
+  const locales: Record<string, string> = {
+    'en': tLang('en'),
+    'ar': tLang('ar'),
+    'am': tLang('am'),
+    'om': tLang('om'),
+    'so': tLang('so'),
+  };
+
+  function onSelectLocale(nextLocale: string) {
+    startTransition(() => {
+      router.replace(pathname, { locale: nextLocale });
+    });
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -34,7 +55,7 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href} className="text-sm font-medium text-foreground/70 transition-colors hover:text-primary">
-              {link.label}
+              {t(link.labelKey)}
             </Link>
           ))}
         </nav>
@@ -42,17 +63,17 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" disabled={isPending}>
                 <Globe className="h-5 w-5" />
-                <span className="sr-only">Change language</span>
+                <span className="sr-only">{t('changeLanguage')}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>English</DropdownMenuItem>
-              <DropdownMenuItem>العربية</DropdownMenuItem>
-              <DropdownMenuItem>Amharic</DropdownMenuItem>
-              <DropdownMenuItem>Afaan Oromoo</DropdownMenuItem>
-              <DropdownMenuItem>Somali</DropdownMenuItem>
+              {Object.keys(locales).map((key) => (
+                <DropdownMenuItem key={key} onClick={() => onSelectLocale(key)} disabled={locale === key}>
+                  {locales[key]}
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -60,7 +81,7 @@ export default function Header() {
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon">
                 <Menu className="h-6 w-6" />
-                <span className="sr-only">Open menu</span>
+                <span className="sr-only">{t('openMenu')}</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right">
@@ -72,7 +93,7 @@ export default function Header() {
                 <nav className="flex flex-col gap-4">
                   {navLinks.map((link) => (
                     <Link key={link.href} href={link.href} className="text-lg font-medium text-foreground/80 hover:text-primary" onClick={() => setSheetOpen(false)}>
-                      {link.label}
+                      {t(link.labelKey)}
                     </Link>
                   ))}
                 </nav>

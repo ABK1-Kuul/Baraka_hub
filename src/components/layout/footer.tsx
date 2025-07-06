@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
+import { Link } from '@/navigation';
 import { StarAndCrescent } from '../icons';
+import { useTranslations } from 'next-intl';
 
 const TwitterIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -26,6 +27,7 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 
 export default function Footer() {
+  const t = useTranslations('Footer');
   const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
@@ -34,7 +36,6 @@ export default function Footer() {
 
   const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Newsletter subscription logic would go here
     alert('Thank you for subscribing!');
   };
 
@@ -47,22 +48,22 @@ export default function Footer() {
               <StarAndCrescent className="h-8 w-8 text-primary" />
               <span className="font-headline text-2xl font-bold text-accent">Baraka Hub</span>
             </Link>
-            <p className="text-foreground/70 text-sm">A digital platform dedicated to the Ethiopian Muslim Community.</p>
+            <p className="text-foreground/70 text-sm">{t('tagline')}</p>
           </div>
 
           <div className="md:col-span-2">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div>
-                <h3 className="font-headline text-lg font-semibold text-accent mb-4">Subscribe to our Newsletter</h3>
+                <h3 className="font-headline text-lg font-semibold text-accent mb-4">{t('subscribeTitle')}</h3>
                 <form onSubmit={handleSubscribe} className="flex gap-2">
-                  <Input type="email" placeholder="Enter your email" className="bg-background/80" required />
-                  <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground">Subscribe</Button>
+                  <Input type="email" placeholder={t('subscribePlaceholder')} className="bg-background/80" required />
+                  <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground">{t('subscribeButton')}</Button>
                 </form>
-                <p className="text-xs text-foreground/60 mt-2">Get updates on new content and events.</p>
+                <p className="text-xs text-foreground/60 mt-2">{t('subscribeDescription')}</p>
               </div>
 
               <div>
-                <h3 className="font-headline text-lg font-semibold text-accent mb-4">Follow Us</h3>
+                <h3 className="font-headline text-lg font-semibold text-accent mb-4">{t('followUs')}</h3>
                 <div className="flex gap-4">
                   <Link href="#" className="text-foreground/70 hover:text-primary"><TwitterIcon /></Link>
                   <Link href="#" className="text-foreground/70 hover:text-primary"><FacebookIcon /></Link>
@@ -73,7 +74,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t mt-8 pt-6 text-center text-sm text-foreground/60">
-          <p>&copy; {year && `${year} `}Baraka Hub. All Rights Reserved.</p>
+          <p>&copy; {year} {t('copyright')}</p>
         </div>
       </div>
     </footer>

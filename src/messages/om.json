@@ -1,125 +1,126 @@
+
 {
   "Metadata": {
     "title": "Baraka Hub",
-    "description": "A digital platform for the Ethiopian Muslim Community."
+    "description": "Waltajii dijitaalaa hawaasa muslima Itoophiyaatiif."
   },
   "Header": {
-    "archive": "Archive",
-    "education": "Education",
-    "community": "Community",
-    "multimedia": "Multimedia",
-    "askTheImam": "Ask The Imam",
-    "changeLanguage": "Change language",
-    "openMenu": "Open menu"
+    "archive": "Kuusaa",
+    "education": "Barnoota",
+    "community": "Hawaasa",
+    "multimedia": "Miidiyaa Danuu",
+    "askTheImam": "Imaama Gaafadhu",
+    "changeLanguage": "Afaan jijjiiri",
+    "openMenu": "Gabatee bani"
   },
   "Footer": {
-    "tagline": "A digital platform dedicated to the Ethiopian Muslim Community.",
-    "subscribeTitle": "Subscribe to our Newsletter",
-    "subscribePlaceholder": "Enter your email",
-    "subscribeButton": "Subscribe",
-    "subscribeDescription": "Get updates on new content and events.",
-    "followUs": "Follow Us",
-    "copyright": "Baraka Hub. All Rights Reserved."
+    "tagline": "Waltajjii dijitaalaa hawaasa muslima Itoophiyaatiif oole.",
+    "subscribeTitle": "Barruu Keenyaaf Galmaa'aa",
+    "subscribePlaceholder": "Imeelii keessan galchaa",
+    "subscribeButton": "Galmaa'aa",
+    "subscribeDescription": "Qabiyyee fi taateewwan haaraa irratti odeeffannoo argadhaa.",
+    "followUs": "Nu Hordofaa",
+    "copyright": "Baraka Hub. Mirgi hundi seeraan eegamaadha."
   },
   "HomePage": {
-    "heroTitle": "Welcome to Baraka Hub",
-    "heroSubtitle": "Preserving our heritage, enriching our future. A digital home for the Ethiopian Muslim Community.",
-    "exploreArchive": "Explore Archive",
-    "learnMore": "Learn More",
-    "featuresTitle": "Our Features",
+    "heroTitle": "Gara Baraka Hub Nagaan Dhuftan",
+    "heroSubtitle": "Hambaa keenya kunuunsuu, egeree keenya gabbisuu. Mana dijitaalaa hawaasa muslima Itoophiyaatiif.",
+    "exploreArchive": "Kuusaa Sakatta'aa",
+    "learnMore": "Dabalata Baradhaa",
+    "featuresTitle": "Amaloota Keenya",
     "featureCards": {
       "archive": {
-        "title": "Digital Archive",
-        "description": "Explore historical photos, documents, and stories from Ethiopian Muslim communities."
+        "title": "Kuusaa Dijitaalaa",
+        "description": "Suuraawwan, sanadootaa fi seenaawwan seenaa qabeessa hawaasa muslima Itoophiyaa irraa sakatta'aa."
       },
       "education": {
-        "title": "Islamic Education",
-        "description": "Access Quran, Hadith, Fiqh articles, and more educational resources."
+        "title": "Barnoota Islaamaa",
+        "description": "Barreeffamoota Qur'aanaa, Hadiisaa, Fiqhii fi madda barnootaa dabalataa argadhaa."
       },
       "community": {
-        "title": "Community News & Events",
-        "description": "Stay updated on prayer times, local events, and community announcements."
+        "title": "Oduu fi Taateewwan Hawaasaa",
+        "description": "Yeroo salaataa, taateewwan naannoo fi beeksisa hawaasaa irratti odeeffannoo haaraa argadhaa."
       },
       "multimedia": {
-        "title": "Multimedia",
-        "description": "Listen to audio sermons, watch video interviews, and explore oral histories."
+        "title": "Miidiyaa Danuu",
+        "description": "Hasaasota sagalee dhaggeeffadhaa, viidiyoo gaafii fi deebii ilaalaa, fi seenaawwan afaaniin darban sakatta'aa."
       }
     },
     "askImamCta": {
-      "title": "Have a Question?",
-      "description": "Use our AI-powered tool to get answers to your religious inquiries, guided by Islamic knowledge.",
-      "button": "Ask the Imam"
+      "title": "Gaaffii Qabduu?",
+      "description": "Beekumsa Islaamaatiin qajeelfamee, gaaffiiwwan amantii keessaniif deebii argachuuf meeshaa keenya kan AI-tiin deeggaramu fayyadamaa.",
+      "button": "Imaama Gaafadhu"
     }
   },
   "ArchivePage": {
-    "title": "Digital Archive",
-    "description": "Preserving and showcasing the rich history of Ethiopian Muslim communities.",
+    "title": "Kuusaa Dijitaalaa",
+    "description": "Seenaa dureessa hawaasa muslima Itoophiyaa kunuunsuu fi agarsiisuu.",
     "items": {
-      "AnwarMosqueArchives": { "title": "Anwar Mosque Archives", "description": "Historical documents from the establishment of Anwar Mosque in Addis Ababa.", "category": "Documents", "aiHint": "old mosque" },
-      "HarariWeddingAttire": { "title": "Harari Wedding Attire", "description": "Photographs of traditional wedding attire from the Harari region, circa 1950.", "category": "Photos", "aiHint": "traditional wedding" },
-      "SomaliElderInterview": { "title": "Somali Elder Interview", "description": "Oral history recording of a respected community elder from the Somali region.", "category": "Oral History", "aiHint": "elder person" },
-      "StudentUnionNewsletter": { "title": "Student Union Newsletter", "description": "A collection of newsletters from Muslim student unions in the 1970s.", "category": "Publications", "aiHint": "old newspaper" },
-      "AncientQuranicManuscript": { "title": "Ancient Quranic Manuscript", "description": "Digitized pages from a 15th-century Quranic manuscript found in a rural village.", "category": "Manuscripts", "aiHint": "ancient manuscript" },
-      "AfarCommunityGathering": { "title": "Afar Community Gathering", "description": "Photographs capturing a significant community event in the Afar region.", "category": "Photos", "aiHint": "community gathering" }
+      "AnwarMosqueArchives": { "title": "Kuusaawwan Masjiida Anwaar", "description": "Sanadoota seenaa qabeessa hundeeffama Masjiida Anwaar Finfinneetti argaman.", "category": "Sanadoota", "aiHint": "masjiida durii" },
+      "HarariWeddingAttire": { "title": "Uffata Cidha Hararii", "description": "Suuraawwan uffata cidha aadaa naannoo Hararii, bara 1950 irraa kaasee.", "category": "Suuraawwan", "aiHint": "cidha aadaa" },
+      "SomaliElderInterview": { "title": "Gaafii fi Deebii Manguddoo Somaalee", "description": "Waraabbii seenaa afaanii manguddoo hawaasaa kabajamoo naannoo Somaalee irraa.", "category": "Seenaa Afaaniin Darbe", "aiHint": "nama dulloome" },
+      "StudentUnionNewsletter": { "title": "Barruu Gamtaa Barattootaa", "description": "Walitti qabama barruulee gamtaa barattoota muslimaa bara 1970moota keessa turan.", "category": "Maxxansoota", "aiHint": "gaazexaa durii" },
+      "AncientQuranicManuscript": { "title": "Barreeffama Harkaa Qur'aanaa Durii", "description": "Fuulawwan barreeffama harkaa Qur'aanaa jaarraa 15ffaa kan ganda baadiyyaa keessatti argame kan dijitaala'e.", "category": "Barreeffamoota Harkaa", "aiHint": "barreeffama harkaa durii" },
+      "AfarCommunityGathering": { "title": "Walga'ii Hawaasa Affaar", "description": "Suuraawwan taatee hawaasaa barbaachisaa naannoo Affaar keessatti mul'isan.", "category": "Suuraawwan", "aiHint": "walga'ii hawaasaa" }
     }
   },
   "CommunityPage": {
-    "title": "Community News & Events",
-    "description": "Stay connected with the latest happenings in our community.",
+    "title": "Oduu fi Taateewwan Hawaasaa",
+    "description": "Wantoota haaraa hawaasa keenya keessatti ta'an waliin wal quunnamaa.",
     "events": {
-      "EidPrayer": { "title": "Eid al-Adha Prayer Schedule", "description": "Join us for the community Eid prayer. Please bring your own prayer mat.", "date": "June 16, 2024", "time": "8:00 AM", "location": "Anwar Mosque, Addis Ababa", "category": "Religious Event" },
-      "YouthWorkshop": { "title": "Youth Leadership Workshop", "description": "A workshop aimed at empowering the next generation of community leaders.", "date": "July 5, 2024", "time": "2:00 PM - 5:00 PM", "location": "Community Center Hall", "category": "Workshop" },
-      "TafsirCircle": { "title": "Weekly Tafsir Circle", "description": "Join Sheikh Abdulrahman for the weekly Quran tafsir session after Isha prayer.", "date": "Every Friday", "time": "8:30 PM", "location": "Online via Zoom", "category": "Lecture" },
-      "CulturalFestival": { "title": "Harari Cultural Festival", "description": "Celebrate the rich culture of the Harari people with food, music, and art.", "date": "August 12, 2024", "time": "10:00 AM onwards", "location": "Harar City Park", "category": "Cultural Event" }
+      "EidPrayer": { "title": "Sagantaa Salaata Iid Al-Adhaa", "description": "Salaata Iidaa hawaasaa irratti nu hirmaadhaa. Maaloo masalla keessan fidaa.", "date": "Waxabajjii 16, 2024", "time": "8:00 AM", "location": "Masjiida Anwaar, Finfinnee", "category": "Taatee Amantaa" },
+      "YouthWorkshop": { "title": "Leenjii Geggeessummaa Dargaggootaa", "description": "Leenjii dhaloota itti aanu kan geggeessitoota hawaasaa humneessuuf karoorfame.", "date": "Adoolessa 5, 2024", "time": "2:00 PM - 5:00 PM", "location": "Galma Giddugala Hawaasaa", "category": "Leenjii" },
+      "TafsirCircle": { "title": "Marii Tafsiiraa Torbanii", "description": "Salaata Ishaa'ii booda sagantaa tafsiira Qur'aanaa torbanii irratti Sheek Abdulrahmaan waliin hirmaadhaa.", "date": "Jimaata hunda", "time": "8:30 PM", "location": "Karaa Zoom Onlaayiniin", "category": "Darsii" },
+      "CulturalFestival": { "title": "Festivaala Aadaa Hararii", "description": "Aadaa dureessa ummata Hararii nyaata, muuziqaa fi aartiin kabajaa.", "date": "Hagayya 12, 2024", "time": "10:00 AM irraa eegalee", "location": "Paarkii Magaalaa Harar", "category": "Taatee Aadaa" }
     }
   },
   "EducationPage": {
-    "title": "Islamic Education Hub",
-    "description": "Enrich your knowledge with our curated collection of Islamic resources.",
-    "readMore": "Read More →",
+    "title": "Giddugala Barnoota Islaamaa",
+    "description": "Beekumsa keessan maddaalee Islaamaa filatamoo keenyaan gabbifadhaa.",
+    "readMore": "Dabalata Dubbisaa →",
     "topics": {
-      "QuranTafsir": { "title": "Quran Tafsir Series", "description": "In-depth commentary and interpretation of the Holy Quran, from beginner to advanced levels.", "category": "Quran" },
-      "Fiqh": { "title": "Fiqh & Madhahib", "description": "Explore local interpretations of Islamic jurisprudence across different schools of thought.", "category": "Fiqh" },
-      "Hadith": { "title": "Hadith Studies", "description": "A collection of prophetic traditions with explanations and context.", "category": "Hadith" },
-      "Khutbahs": { "title": "Friday Khutbahs", "description": "Access written and audio versions of weekly sermons in multiple languages.", "category": "Sermons" },
-      "Etiquette": { "title": "Islamic Etiquette", "description": "Localized guides on manners and conduct in daily life according to Islamic principles.", "category": "Lifestyle" },
-      "Duas": { "title": "Daily Duas", "description": "A compilation of important supplications for various occasions.", "category": "Duas" }
+      "QuranTafsir": { "title": "Tartiiba Tafsiira Qur'aanaa", "description": "Ibsaa fi hiikkaa gadifagoo Qur'aana kabajamaa, sadarkaa jalqabaa irraa hanga olaanaatti.", "category": "Qur'aana" },
+      "Fiqh": { "title": "Fiqhii fi Mazaahiboota", "description": "Hiikkaa seera Islaamaa naannoo mana barumsaa yaadaa adda addaa keessatti sakatta'aa.", "category": "Fiqhii" },
+      "Hadith": { "title": "Qo'annoo Hadiisaa", "description": "Walitti qabama aadaa raajichaa ibsaa fi haala waliin.", "category": "Hadiisa" },
+      "Khutbahs": { "title": "Khuxbaawwan Jimaataa", "description": "Barreeffamoota fi sagaleewwan hasaasa torbanii afaanota danuun argadhaa.", "category": "Hasaasota" },
+      "Etiquette": { "title": "Naamusaa Islaamaa", "description": "Qajeelfamoota naannoo naamusa fi amala jireenya guyyuu keessatti akkaataa seera Islaamaatti.", "category": "Akkaataa Jireenyaa" },
+      "Duas": { "title": "Du'aa'iiwwan Guyyuu", "description": "Walitti qabama kadhannaawwan barbaachisoo yeroo adda addaatiif.", "category": "Du'aa'iiwwan" }
     }
   },
   "MultimediaPage": {
-    "title": "Multimedia Section",
-    "description": "Engage with our collection of audio sermons, video interviews, and oral histories.",
-    "watchNow": "Watch Now",
-    "listenNow": "Listen Now",
+    "title": "Kutaa Miidiyaa Danuu",
+    "description": "Walitti qabama hasaasa sagalee, gaafii fi deebii viidiyoo fi seenaa afaaniin darbe keenyaan walquunnamaa.",
+    "watchNow": "Amma Ilaalaa",
+    "listenNow": "Amma Dhaggeeffadhaa",
     "items": {
-      "SermonPatience": { "title": "Sermon: The Importance of Patience", "description": "An inspiring sermon by Sheikh Jamal on the virtues of Sabr in Islam.", "type": "Audio Sermon", "aiHint": "mosque interior" },
-      "InterviewHistorian": { "title": "Interview with a Historian", "description": "A video interview discussing the history of Islam in the Oromo region.", "type": "Video Interview", "aiHint": "historian portrait" },
-      "OralHistoryGrandmother": { "title": "Oral History: A Grandmother's Tale", "description": "Listen to a moving oral history from a community elder about life in the past.", "type": "Oral History", "aiHint": "elderly woman" },
-      "QuranRecitation": { "title": "Qur'an Recitation: Surah Al-Kahf", "description": "A beautiful recitation of Surah Al-Kahf by a renowned local Qari.", "type": "Recitation", "aiHint": "quran calligraphy" }
+      "SermonPatience": { "title": "Hasaasa: Barbaachisummaa Obsaa", "description": "Hasaasa onnachiisaa Sheek Jamaal irraa waa'ee sadarkaa Sabrii Islaama keessatti.", "type": "Hasaasa Sagalee", "aiHint": "keessa masjiidaa" },
+      "InterviewHistorian": { "title": "Gaafii fi Deebii Seenaa Beeku Tokko Waliin", "description": "Gaafii fi deebii viidiyoo kan waa'ee seenaa Islaamaa naannoo Oromoo keessatti ibsu.", "type": "Gaafii fi Deebii Viidiyoo", "aiHint": "suuraa seenaa beekaa" },
+      "OralHistoryGrandmother": { "title": "Seenaa Afaaniin Darbe: Seenaa Akaakayyuu", "description": "Seenaa afaaniin darbe kan nama boochisu kan manguddoo hawaasaa irraa waa'ee jireenya darbee dhaggeeffadhaa.", "type": "Seenaa Afaaniin Darbe", "aiHint": "dubartii dulloomtuu" },
+      "QuranRecitation": { "title": "Qaraatii Qur'aanaa: Suuraa Al-Kahf", "description": "Qaraatii bareedaa Suuraa Al-Kahf kan qaarii beekamaa biyya keessaaatiin.", "type": "Qaraatii", "aiHint": "bareechina qubee Qur'aanaa" }
     }
   },
   "AskImamPage": {
-    "title": "Ask the Imam",
-    "description": "Pose your religious questions and receive thoughtful answers from our AI-powered tool.",
-    "cardTitle": "Your Question",
-    "cardDescription": "Please be clear and concise. Your question will be handled with confidentiality.",
-    "questionLabel": "Question",
-    "questionPlaceholder": "Type your question here...",
-    "languageLabel": "Language of Question",
-    "languagePlaceholder": "Select a language",
-    "submitButton": "Submit Question",
-    "submittingButton": "Submitting...",
-    "answerCardTitle": "Answer from the Imam",
+    "title": "Imaama Gaafadhu",
+    "description": "Gaaffiiwwan amantii keessan dhiyeessaatii deebii yaada qabu meeshaa keenya kan AI-tiin deeggaramu irraa argadhaa.",
+    "cardTitle": "Gaaffii Keessan",
+    "cardDescription": "Maaloo ifaafi gabaabaa ta'aa. Gaaffiin keessan icitiin qabama.",
+    "questionLabel": "Gaaffii",
+    "questionPlaceholder": "Gaaffii keessan asitti barreessaa...",
+    "languageLabel": "Afaan Gaaffii",
+    "languagePlaceholder": "Afaan filadhaa",
+    "submitButton": "Gaaffii Galchaa",
+    "submittingButton": "Galchaa jira...",
+    "answerCardTitle": "Deebii Imaama Irraa",
     "formMessages": {
-        "questionMin": "Question must be at least 10 characters long.",
-        "languageRequired": "Please select a language."
+      "questionMin": "Gaaffiin yoo xiqqaate qubee 10 qabaachuu qaba.",
+      "languageRequired": "Maaloo afaan filadhaa."
     }
   },
   "Languages": {
-      "en": "English",
-      "ar": "العربية",
-      "am": "Amharic",
-      "om": "Afaan Oromoo",
-      "so": "Somali"
+    "en": "English",
+    "ar": "العربية",
+    "am": "Amharic",
+    "om": "Afaan Oromoo",
+    "so": "Somali"
   }
 }

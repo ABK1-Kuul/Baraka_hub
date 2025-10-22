@@ -1,125 +1,126 @@
+
 {
   "Metadata": {
     "title": "Baraka Hub",
-    "description": "A digital platform for the Ethiopian Muslim Community."
+    "description": "Madal dhijitaal ah oo loogu talagalay bulshada muslimiinta Itoobiya."
   },
   "Header": {
-    "archive": "Archive",
-    "education": "Education",
-    "community": "Community",
-    "multimedia": "Multimedia",
-    "askTheImam": "Ask The Imam",
-    "changeLanguage": "Change language",
-    "openMenu": "Open menu"
+    "archive": "Kaydka",
+    "education": "Waxbarashada",
+    "community": "Bulshada",
+    "multimedia": "Warbaahin Badan",
+    "askTheImam": "Weydii Imaamka",
+    "changeLanguage": "Beddel luqadda",
+    "openMenu": "Fur liiska"
   },
   "Footer": {
-    "tagline": "A digital platform dedicated to the Ethiopian Muslim Community.",
-    "subscribeTitle": "Subscribe to our Newsletter",
-    "subscribePlaceholder": "Enter your email",
-    "subscribeButton": "Subscribe",
-    "subscribeDescription": "Get updates on new content and events.",
-    "followUs": "Follow Us",
-    "copyright": "Baraka Hub. All Rights Reserved."
+    "tagline": "Madal dhijitaal ah oo u heellan bulshada muslimiinta Itoobiya.",
+    "subscribeTitle": "Iska qor warsidahayaga",
+    "subscribePlaceholder": "Geli iimaylkaaga",
+    "subscribeButton": "Isdiiwaangeli",
+    "subscribeDescription": "Hel warbixinnada ku saabsan nuxurka cusub iyo dhacdooyinka.",
+    "followUs": "Nagala soco",
+    "copyright": "Baraka Hub. Xuquuqda oo dhan way dhowrsan tahay."
   },
   "HomePage": {
-    "heroTitle": "Welcome to Baraka Hub",
-    "heroSubtitle": "Preserving our heritage, enriching our future. A digital home for the Ethiopian Muslim Community.",
-    "exploreArchive": "Explore Archive",
-    "learnMore": "Learn More",
-    "featuresTitle": "Our Features",
+    "heroTitle": "Ku soo dhowow Baraka Hub",
+    "heroSubtitle": "Ilaalinta dhaxalkayaga, kobcinta mustaqbalkayaga. Guri dhijitaal ah oo loogu talagalay bulshada muslimiinta Itoobiya.",
+    "exploreArchive": "Sahmi Kaydka",
+    "learnMore": "Wax badan baro",
+    "featuresTitle": "Astaamahayaga",
     "featureCards": {
       "archive": {
-        "title": "Digital Archive",
-        "description": "Explore historical photos, documents, and stories from Ethiopian Muslim communities."
+        "title": "Kaydka Dijitaalka ah",
+        "description": "Sahmi sawirrada taariikhiga ah, dukumeentiyada, iyo sheekooyinka bulshooyinka muslimiinta Itoobiya."
       },
       "education": {
-        "title": "Islamic Education",
-        "description": "Access Quran, Hadith, Fiqh articles, and more educational resources."
+        "title": "Waxbarashada Islaamka",
+        "description": "Hel maqaallada Qur'aanka, Xadiiska, Fiqhiga, iyo ilo kale oo waxbarasho."
       },
       "community": {
-        "title": "Community News & Events",
-        "description": "Stay updated on prayer times, local events, and community announcements."
+        "title": "Wararka & Dhacdooyinka Bulshada",
+        "description": "La soco waqtiyada salaadda, dhacdooyinka deegaanka, iyo ogeysiisyada bulshada."
       },
       "multimedia": {
-        "title": "Multimedia",
-        "description": "Listen to audio sermons, watch video interviews, and explore oral histories."
+        "title": "Warbaahin Badan",
+        "description": "Dhageyso khudbadaha codka ah, daawo waraysiyada fiidiyowga ah, oo sahmi taariikhaha afka ah."
       }
     },
     "askImamCta": {
-      "title": "Have a Question?",
-      "description": "Use our AI-powered tool to get answers to your religious inquiries, guided by Islamic knowledge.",
-      "button": "Ask the Imam"
+      "title": "Su'aal ma qabtaa?",
+      "description": "Isticmaal aaladdayada ku shaqaysa AI si aad uga hesho jawaabo su'aalahaaga diiniga ah, oo lagu hago aqoonta Islaamka.",
+      "button": "Weydii Imaamka"
     }
   },
   "ArchivePage": {
-    "title": "Digital Archive",
-    "description": "Preserving and showcasing the rich history of Ethiopian Muslim communities.",
+    "title": "Kaydka Dijitaalka ah",
+    "description": "Ilaalinta iyo soo bandhigidda taariikhda hodanka ah ee bulshooyinka muslimiinta Itoobiya.",
     "items": {
-      "AnwarMosqueArchives": { "title": "Anwar Mosque Archives", "description": "Historical documents from the establishment of Anwar Mosque in Addis Ababa.", "category": "Documents", "aiHint": "old mosque" },
-      "HarariWeddingAttire": { "title": "Harari Wedding Attire", "description": "Photographs of traditional wedding attire from the Harari region, circa 1950.", "category": "Photos", "aiHint": "traditional wedding" },
-      "SomaliElderInterview": { "title": "Somali Elder Interview", "description": "Oral history recording of a respected community elder from the Somali region.", "category": "Oral History", "aiHint": "elder person" },
-      "StudentUnionNewsletter": { "title": "Student Union Newsletter", "description": "A collection of newsletters from Muslim student unions in the 1970s.", "category": "Publications", "aiHint": "old newspaper" },
-      "AncientQuranicManuscript": { "title": "Ancient Quranic Manuscript", "description": "Digitized pages from a 15th-century Quranic manuscript found in a rural village.", "category": "Manuscripts", "aiHint": "ancient manuscript" },
-      "AfarCommunityGathering": { "title": "Afar Community Gathering", "description": "Photographs capturing a significant community event in the Afar region.", "category": "Photos", "aiHint": "community gathering" }
+      "AnwarMosqueArchives": { "title": "Kaydka Masaajidka Anwar", "description": "Dukumeentiyo taariikhi ah oo ka yimid aasaaskii Masaajidka Anwar ee Addis Ababa.", "category": "Dukumeentiyo", "aiHint": "masaajid duug ah" },
+      "HarariWeddingAttire": { "title": "Dharka Arooska Hararida", "description": "Sawirro dharka arooska dhaqameedka ah ee gobolka Hararida, qiyaastii 1950.", "category": "Sawirro", "aiHint": "aroos dhaqameed" },
+      "SomaliElderInterview": { "title": "Waraysi Oday Soomaaliyeed", "description": "Duubitaan taariikh afka ah oo oday bulsho oo la qadariyo oo ka soo jeeda deegaanka Soomaalida.", "category": "Taariikh Afka ah", "aiHint": "qof da' ah" },
+      "StudentUnionNewsletter": { "title": "Warsidaha Ururka Ardayda", "description": "Ururin warsidayaal ka yimid ururada ardayda muslimiinta ah sannadihii 1970-yadii.", "category": "Daabacaadyo", "aiHint": "joornaal duug ah" },
+      "AncientQuranicManuscript": { "title": "Qoraal Gacan Quraan ah oo Qadiim ah", "description": "Bogag la dijitaaleeyey oo ka yimid qoraal gacan Quraan ah oo qarnigii 15aad ah oo laga helay tuulo miyi ah.", "category": "Qoraal Gacmeedyo", "aiHint": "qoraal gacan qadiim ah" },
+      "AfarCommunityGathering": { "title": "Isu imaatinka Bulshada Canfarta", "description": "Sawirro qabanaya dhacdo bulsho oo muhiim ah oo ka dhacday deegaanka Canfarta.", "category": "Sawirro", "aiHint": "isu imaatin bulsho" }
     }
   },
   "CommunityPage": {
-    "title": "Community News & Events",
-    "description": "Stay connected with the latest happenings in our community.",
+    "title": "Wararka & Dhacdooyinka Bulshada",
+    "description": "La xiriir dhacdooyinkii ugu dambeeyey ee bulshadayada.",
     "events": {
-      "EidPrayer": { "title": "Eid al-Adha Prayer Schedule", "description": "Join us for the community Eid prayer. Please bring your own prayer mat.", "date": "June 16, 2024", "time": "8:00 AM", "location": "Anwar Mosque, Addis Ababa", "category": "Religious Event" },
-      "YouthWorkshop": { "title": "Youth Leadership Workshop", "description": "A workshop aimed at empowering the next generation of community leaders.", "date": "July 5, 2024", "time": "2:00 PM - 5:00 PM", "location": "Community Center Hall", "category": "Workshop" },
-      "TafsirCircle": { "title": "Weekly Tafsir Circle", "description": "Join Sheikh Abdulrahman for the weekly Quran tafsir session after Isha prayer.", "date": "Every Friday", "time": "8:30 PM", "location": "Online via Zoom", "category": "Lecture" },
-      "CulturalFestival": { "title": "Harari Cultural Festival", "description": "Celebrate the rich culture of the Harari people with food, music, and art.", "date": "August 12, 2024", "time": "10:00 AM onwards", "location": "Harar City Park", "category": "Cultural Event" }
+      "EidPrayer": { "title": "Jadwalka Salaadda Ciidul Adxaa", "description": " nagu soo biir salaadda ciida ee bulshada. Fadlan keen salligaaga.", "date": "Juun 16, 2024", "time": "8:00 subaxnimo", "location": "Masaajidka Anwar, Addis Ababa", "category": "Dhacdo Diini ah" },
+      "YouthWorkshop": { "title": "Aqoon Isweydaarsiga Hoggaaminta Dhallinyarada", "description": "Aqoon isweydaarsi loogu talagalay in lagu xoojiyo jiilka soo socda ee hoggaamiyeyaasha bulshada.", "date": "Luulyo 5, 2024", "time": "2:00 galabnimo - 5:00 galabnimo", "location": "Hoolka Xarunta Bulshada", "category": "Aqoon Isweydaarsi" },
+      "TafsirCircle": { "title": "Goobada Tafsiirka Toddobaadlaha ah", "description": "Ku soo biir Sheekh Cabduraxmaan casharka tafsiirka Qur'aanka ee toddobaadlaha ah salaadda cishaha ka dib.", "date": "Jimce kasta", "time": "8:30 fiidnimo", "location": "Online ahaan Zoom", "category": "Muxaadaro" },
+      "CulturalFestival": { "title": "Bandhigga Dhaqanka Hararida", "description": "U dabaaldeg dhaqanka hodanka ah ee dadka Hararida cunto, muusig, iyo farshaxan.", "date": "Ogosto 12, 2024", "time": "10:00 subaxnimo wixii ka dambeeya", "location": "Beerta Magaalada Harar", "category": "Dhacdo Dhaqameed" }
     }
   },
   "EducationPage": {
-    "title": "Islamic Education Hub",
-    "description": "Enrich your knowledge with our curated collection of Islamic resources.",
-    "readMore": "Read More →",
+    "title": "Xarunta Waxbarashada Islaamka",
+    "description": "Ku kobci aqoontaada ururintayada la soo xulay ee ilaha Islaamka.",
+    "readMore": "Wax badan akhri →",
     "topics": {
-      "QuranTafsir": { "title": "Quran Tafsir Series", "description": "In-depth commentary and interpretation of the Holy Quran, from beginner to advanced levels.", "category": "Quran" },
-      "Fiqh": { "title": "Fiqh & Madhahib", "description": "Explore local interpretations of Islamic jurisprudence across different schools of thought.", "category": "Fiqh" },
-      "Hadith": { "title": "Hadith Studies", "description": "A collection of prophetic traditions with explanations and context.", "category": "Hadith" },
-      "Khutbahs": { "title": "Friday Khutbahs", "description": "Access written and audio versions of weekly sermons in multiple languages.", "category": "Sermons" },
-      "Etiquette": { "title": "Islamic Etiquette", "description": "Localized guides on manners and conduct in daily life according to Islamic principles.", "category": "Lifestyle" },
-      "Duas": { "title": "Daily Duas", "description": "A compilation of important supplications for various occasions.", "category": "Duas" }
+      "QuranTafsir": { "title": "Silsiladda Tafsiirka Qur'aanka", "description": "Faallo qoto dheer iyo fasiraad Qur'aanka Kariimka ah, laga bilaabo heerka bilowga ilaa heerarka sare.", "category": "Qur'aan" },
+      "Fiqh": { "title": "Fiqhiga & Madhahibyada", "description": "Sahmi fasiraadaha deegaanka ee sharciga Islaamka ee iskuullada kala duwan ee fikirka.", "category": "Fiqhi" },
+      "Hadith": { "title": "Daraasaadka Xadiiska", "description": "Ururin sunnayaasha nebiga oo leh sharraxaad iyo macnaha guud.", "category": "Xadiis" },
+      "Khutbahs": { "title": "Khudbadaha Jimcaha", "description": "Hel nuqullada qoran iyo kuwa codka ah ee khudbadaha toddobaadlaha ah oo luqado badan ku qoran.", "category": "Khudbado" },
+      "Etiquette": { "title": "Aadaabta Islaamka", "description": "Hagayaal deegaanaysan oo ku saabsan aadaabta iyo dhaqanka nolol maalmeedka sida waafaqsan mabaadi'da Islaamka.", "category": "Hab Nololeed" },
+      "Duas": { "title": "Ducada Maalinlaha ah", "description": "Isugeyn ducada muhiimka ah ee munaasabadaha kala duwan.", "category": "Duco" }
     }
   },
   "MultimediaPage": {
-    "title": "Multimedia Section",
-    "description": "Engage with our collection of audio sermons, video interviews, and oral histories.",
-    "watchNow": "Watch Now",
-    "listenNow": "Listen Now",
+    "title": "Qaybta Warbaahinta Badan",
+    "description": "Ku lug yeelo ururintayada khudbadaha codka ah, waraysiyada fiidiyowga ah, iyo taariikhaha afka ah.",
+    "watchNow": "Hadda daawo",
+    "listenNow": "Hadda dhageyso",
     "items": {
-      "SermonPatience": { "title": "Sermon: The Importance of Patience", "description": "An inspiring sermon by Sheikh Jamal on the virtues of Sabr in Islam.", "type": "Audio Sermon", "aiHint": "mosque interior" },
-      "InterviewHistorian": { "title": "Interview with a Historian", "description": "A video interview discussing the history of Islam in the Oromo region.", "type": "Video Interview", "aiHint": "historian portrait" },
-      "OralHistoryGrandmother": { "title": "Oral History: A Grandmother's Tale", "description": "Listen to a moving oral history from a community elder about life in the past.", "type": "Oral History", "aiHint": "elderly woman" },
-      "QuranRecitation": { "title": "Qur'an Recitation: Surah Al-Kahf", "description": "A beautiful recitation of Surah Al-Kahf by a renowned local Qari.", "type": "Recitation", "aiHint": "quran calligraphy" }
+      "SermonPatience": { "title": "Khudbad: Muhiimadda Sabirka", "description": "Khudbad dhiirigelin leh oo Sheekh Jamaal ka jeediyey fadliga sabirka ee Islaamka.", "type": "Khudbad Cod ah", "aiHint": "gudaha masaajidka" },
+      "InterviewHistorian": { "title": "Waraysi lala yeeshay Taariikhyahan", "description": "Waraysi fiidiyow ah oo ka hadlaya taariikhda Islaamka ee deegaanka Oromada.", "type": "Waraysi Fiidiyow", "aiHint": "sawirka taariikhyahan" },
+      "OralHistoryGrandmother": { "title": "Taariikh Afka ah: Sheekada Ayeeyo", "description": "Dhageyso taariikh afka ah oo qiiro leh oo oday bulsho ka sheekeynayo noloshii hore.", "type": "Taariikh Afka ah", "aiHint": "naag da' ah" },
+      "QuranRecitation": { "title": "Akhrinta Qur'aanka: Suuradda Al-Kahf", "description": "Akhrin qurxoon oo Suuradda Al-Kahf ah oo uu akhriyey qaari caan ah oo deegaanka ah.", "type": "Akhrin", "aiHint": "farshaxanka quraanka" }
     }
   },
   "AskImamPage": {
-    "title": "Ask the Imam",
-    "description": "Pose your religious questions and receive thoughtful answers from our AI-powered tool.",
-    "cardTitle": "Your Question",
-    "cardDescription": "Please be clear and concise. Your question will be handled with confidentiality.",
-    "questionLabel": "Question",
-    "questionPlaceholder": "Type your question here...",
-    "languageLabel": "Language of Question",
-    "languagePlaceholder": "Select a language",
-    "submitButton": "Submit Question",
-    "submittingButton": "Submitting...",
-    "answerCardTitle": "Answer from the Imam",
+    "title": "Weydii Imaamka",
+    "description": "Soo gudbi su'aalahaaga diiniga ah oo hel jawaabo fikir leh oo ka yimid aaladdayada ku shaqaysa AI.",
+    "cardTitle": "Su'aashaada",
+    "cardDescription": "Fadlan noqo mid cad oo kooban. Su'aashaada si qarsoodi ah ayaa loola macaamilayaa.",
+    "questionLabel": "Su'aal",
+    "questionPlaceholder": "Halkan ku qor su'aashaada...",
+    "languageLabel": "Luqadda Su'aasha",
+    "languagePlaceholder": "Dooro luqad",
+    "submitButton": "Gudbi Su'aasha",
+    "submittingButton": "Gudbinayaa...",
+    "answerCardTitle": "Jawaab ka timid Imaamka",
     "formMessages": {
-        "questionMin": "Question must be at least 10 characters long.",
-        "languageRequired": "Please select a language."
+      "questionMin": "Su'aashu waa inay ahaataa ugu yaraan 10 xaraf.",
+      "languageRequired": "Fadlan dooro luqad."
     }
   },
   "Languages": {
-      "en": "English",
-      "ar": "العربية",
-      "am": "Amharic",
-      "om": "Afaan Oromoo",
-      "so": "Somali"
+    "en": "English",
+    "ar": "العربية",
+    "am": "Amharic",
+    "om": "Afaan Oromoo",
+    "so": "Soomaali"
   }
 }

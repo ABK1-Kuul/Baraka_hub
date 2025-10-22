@@ -1,125 +1,126 @@
+
 {
   "Metadata": {
-    "title": "Baraka Hub",
-    "description": "A digital platform for the Ethiopian Muslim Community."
+    "title": "بركة هب",
+    "description": "منصة رقمية للمجتمع المسلم الإثيوبي."
   },
   "Header": {
-    "archive": "Archive",
-    "education": "Education",
-    "community": "Community",
-    "multimedia": "Multimedia",
-    "askTheImam": "Ask The Imam",
-    "changeLanguage": "Change language",
-    "openMenu": "Open menu"
+    "archive": "الأرشيف",
+    "education": "التعليم",
+    "community": "المجتمع",
+    "multimedia": "الوسائط المتعددة",
+    "askTheImam": "اسأل الإمام",
+    "changeLanguage": "تغيير اللغة",
+    "openMenu": "فتح القائمة"
   },
   "Footer": {
-    "tagline": "A digital platform dedicated to the Ethiopian Muslim Community.",
-    "subscribeTitle": "Subscribe to our Newsletter",
-    "subscribePlaceholder": "Enter your email",
-    "subscribeButton": "Subscribe",
-    "subscribeDescription": "Get updates on new content and events.",
-    "followUs": "Follow Us",
-    "copyright": "Baraka Hub. All Rights Reserved."
+    "tagline": "منصة رقمية مخصصة للمجتمع المسلم الإثيوبي.",
+    "subscribeTitle": "اشترك في نشرتنا الإخبارية",
+    "subscribePlaceholder": "أدخل بريدك الإلكتروني",
+    "subscribeButton": "اشتراك",
+    "subscribeDescription": "احصل على تحديثات حول المحتوى الجديد والأحداث.",
+    "followUs": "تابعنا",
+    "copyright": "بركة هب. جميع الحقوق محفوظة."
   },
   "HomePage": {
-    "heroTitle": "Welcome to Baraka Hub",
-    "heroSubtitle": "Preserving our heritage, enriching our future. A digital home for the Ethiopian Muslim Community.",
-    "exploreArchive": "Explore Archive",
-    "learnMore": "Learn More",
-    "featuresTitle": "Our Features",
+    "heroTitle": "مرحبًا بكم في بركة هب",
+    "heroSubtitle": "نحافظ على تراثنا ونثري مستقبلنا. بيت رقمي للمجتمع المسلم الإثيوبي.",
+    "exploreArchive": "استكشف الأرشيف",
+    "learnMore": "اعرف المزيد",
+    "featuresTitle": "ميزاتنا",
     "featureCards": {
       "archive": {
-        "title": "Digital Archive",
-        "description": "Explore historical photos, documents, and stories from Ethiopian Muslim communities."
+        "title": "الأرشيف الرقمي",
+        "description": "استكشف الصور والوثائق والقصص التاريخية من المجتمعات المسلمة الإثيوبية."
       },
       "education": {
-        "title": "Islamic Education",
-        "description": "Access Quran, Hadith, Fiqh articles, and more educational resources."
+        "title": "التعليم الإسلامي",
+        "description": "الوصول إلى مقالات القرآن والحديث والفقه والمزيد من الموارد التعليمية."
       },
       "community": {
-        "title": "Community News & Events",
-        "description": "Stay updated on prayer times, local events, and community announcements."
+        "title": "أخبار وأحداث المجتمع",
+        "description": "ابق على اطلاع على أوقات الصلاة والأحداث المحلية وإعلانات المجتمع."
       },
       "multimedia": {
-        "title": "Multimedia",
-        "description": "Listen to audio sermons, watch video interviews, and explore oral histories."
+        "title": "الوسائط المتعددة",
+        "description": "استمع إلى الخطب الصوتية وشاهد مقابلات الفيديو واستكشف التواريخ الشفوية."
       }
     },
     "askImamCta": {
-      "title": "Have a Question?",
-      "description": "Use our AI-powered tool to get answers to your religious inquiries, guided by Islamic knowledge.",
-      "button": "Ask the Imam"
+      "title": "هل لديك سؤال؟",
+      "description": "استخدم أداتنا المدعومة بالذكاء الاصطناعي للحصول على إجابات لاستفساراتك الدينية، مسترشدة بالمعرفة الإسلامية.",
+      "button": "اسأل الإمام"
     }
   },
   "ArchivePage": {
-    "title": "Digital Archive",
-    "description": "Preserving and showcasing the rich history of Ethiopian Muslim communities.",
+    "title": "الأرشيف الرقمي",
+    "description": "الحفاظ على التاريخ الغني للمجتمعات المسلمة الإثيوبية وعرضه.",
     "items": {
-      "AnwarMosqueArchives": { "title": "Anwar Mosque Archives", "description": "Historical documents from the establishment of Anwar Mosque in Addis Ababa.", "category": "Documents", "aiHint": "old mosque" },
-      "HarariWeddingAttire": { "title": "Harari Wedding Attire", "description": "Photographs of traditional wedding attire from the Harari region, circa 1950.", "category": "Photos", "aiHint": "traditional wedding" },
-      "SomaliElderInterview": { "title": "Somali Elder Interview", "description": "Oral history recording of a respected community elder from the Somali region.", "category": "Oral History", "aiHint": "elder person" },
-      "StudentUnionNewsletter": { "title": "Student Union Newsletter", "description": "A collection of newsletters from Muslim student unions in the 1970s.", "category": "Publications", "aiHint": "old newspaper" },
-      "AncientQuranicManuscript": { "title": "Ancient Quranic Manuscript", "description": "Digitized pages from a 15th-century Quranic manuscript found in a rural village.", "category": "Manuscripts", "aiHint": "ancient manuscript" },
-      "AfarCommunityGathering": { "title": "Afar Community Gathering", "description": "Photographs capturing a significant community event in the Afar region.", "category": "Photos", "aiHint": "community gathering" }
+      "AnwarMosqueArchives": { "title": "أرشيف مسجد الأنوار", "description": "وثائق تاريخية من إنشاء مسجد الأنوار في أديس أبابا.", "category": "الوثائق", "aiHint": "مسجد قديم" },
+      "HarariWeddingAttire": { "title": "ملابس الزفاف الهررية", "description": "صور لملابس الزفاف التقليدية من منطقة هراري، حوالي عام 1950.", "category": "الصور", "aiHint": "زفاف تقليدي" },
+      "SomaliElderInterview": { "title": "مقابلة مع شيخ صومالي", "description": "تسجيل تاريخ شفهي لشيخ مجتمعي محترم من المنطقة الصومالية.", "category": "التاريخ الشفوي", "aiHint": "شخص مسن" },
+      "StudentUnionNewsletter": { "title": "النشرة الإخبارية لاتحاد الطلاب", "description": "مجموعة من النشرات الإخبارية من اتحادات الطلاب المسلمين في السبعينيات.", "category": "المنشورات", "aiHint": "جريدة قديمة" },
+      "AncientQuranicManuscript": { "title": "مخطوطة قرآنية قديمة", "description": "صفحات رقمية من مخطوطة قرآنية من القرن الخامس عشر وجدت في قرية ريفية.", "category": "المخطوطات", "aiHint": "مخطوطة قديمة" },
+      "AfarCommunityGathering": { "title": "تجمع مجتمع العفر", "description": "صور تلتقط حدثًا مجتمعيًا مهمًا في منطقة العفر.", "category": "الصور", "aiHint": "تجمع مجتمعي" }
     }
   },
   "CommunityPage": {
-    "title": "Community News & Events",
-    "description": "Stay connected with the latest happenings in our community.",
+    "title": "أخبار وأحداث المجتمع",
+    "description": "ابق على اتصال بآخر الأحداث في مجتمعنا.",
     "events": {
-      "EidPrayer": { "title": "Eid al-Adha Prayer Schedule", "description": "Join us for the community Eid prayer. Please bring your own prayer mat.", "date": "June 16, 2024", "time": "8:00 AM", "location": "Anwar Mosque, Addis Ababa", "category": "Religious Event" },
-      "YouthWorkshop": { "title": "Youth Leadership Workshop", "description": "A workshop aimed at empowering the next generation of community leaders.", "date": "July 5, 2024", "time": "2:00 PM - 5:00 PM", "location": "Community Center Hall", "category": "Workshop" },
-      "TafsirCircle": { "title": "Weekly Tafsir Circle", "description": "Join Sheikh Abdulrahman for the weekly Quran tafsir session after Isha prayer.", "date": "Every Friday", "time": "8:30 PM", "location": "Online via Zoom", "category": "Lecture" },
-      "CulturalFestival": { "title": "Harari Cultural Festival", "description": "Celebrate the rich culture of the Harari people with food, music, and art.", "date": "August 12, 2024", "time": "10:00 AM onwards", "location": "Harar City Park", "category": "Cultural Event" }
+      "EidPrayer": { "title": "جدول صلاة عيد الأضحى", "description": "انضم إلينا في صلاة العيد المجتمعية. يرجى إحضار سجادة الصلاة الخاصة بك.", "date": "16 يونيو 2024", "time": "8:00 صباحًا", "location": "مسجد الأنوار، أديس أبابا", "category": "حدث ديني" },
+      "YouthWorkshop": { "title": "ورشة عمل قيادة الشباب", "description": "ورشة عمل تهدف إلى تمكين الجيل القادم من قادة المجتمع.", "date": "5 يوليو 2024", "time": "2:00 مساءً - 5:00 مساءً", "location": "قاعة المركز المجتمعي", "category": "ورشة عمل" },
+      "TafsirCircle": { "title": "حلقة التفسير الأسبوعية", "description": "انضم إلى الشيخ عبد الرحمن في جلسة تفسير القرآن الأسبوعية بعد صلاة العشاء.", "date": "كل يوم جمعة", "time": "8:30 مساءً", "location": "عبر الإنترنت عبر Zoom", "category": "محاضرة" },
+      "CulturalFestival": { "title": "مهرجان هراري الثقافي", "description": "احتفل بثقافة شعب هراري الغنية بالطعام والموسيقى والفن.", "date": "12 أغسطس 2024", "time": "من الساعة 10:00 صباحًا فصاعدًا", "location": "حديقة مدينة هرار", "category": "حدث ثقافي" }
     }
   },
   "EducationPage": {
-    "title": "Islamic Education Hub",
-    "description": "Enrich your knowledge with our curated collection of Islamic resources.",
-    "readMore": "Read More →",
+    "title": "مركز التعليم الإسلامي",
+    "description": "أثرِ معرفتك بمجموعتنا المنسقة من الموارد الإسلامية.",
+    "readMore": "اقرأ المزيد →",
     "topics": {
-      "QuranTafsir": { "title": "Quran Tafsir Series", "description": "In-depth commentary and interpretation of the Holy Quran, from beginner to advanced levels.", "category": "Quran" },
-      "Fiqh": { "title": "Fiqh & Madhahib", "description": "Explore local interpretations of Islamic jurisprudence across different schools of thought.", "category": "Fiqh" },
-      "Hadith": { "title": "Hadith Studies", "description": "A collection of prophetic traditions with explanations and context.", "category": "Hadith" },
-      "Khutbahs": { "title": "Friday Khutbahs", "description": "Access written and audio versions of weekly sermons in multiple languages.", "category": "Sermons" },
-      "Etiquette": { "title": "Islamic Etiquette", "description": "Localized guides on manners and conduct in daily life according to Islamic principles.", "category": "Lifestyle" },
-      "Duas": { "title": "Daily Duas", "description": "A compilation of important supplications for various occasions.", "category": "Duas" }
+      "QuranTafsir": { "title": "سلسلة تفسير القرآن", "description": "تعليق وتفسير متعمق للقرآن الكريم، من المبتدئين إلى المستويات المتقدمة.", "category": "القرآن" },
+      "Fiqh": { "title": "الفقه والمذاهب", "description": "استكشف التفسيرات المحلية للفقه الإسلامي عبر مدارس الفكر المختلفة.", "category": "الفقه" },
+      "Hadith": { "title": "دراسات الحديث", "description": "مجموعة من الأحاديث النبوية مع شروحات وسياق.", "category": "الحديث" },
+      "Khutbahs": { "title": "خطب الجمعة", "description": "الوصول إلى نسخ مكتوبة وصوتية من الخطب الأسبوعية بلغات متعددة.", "category": "الخطب" },
+      "Etiquette": { "title": "الآداب الإسلامية", "description": "أدلة محلية حول الآداب والسلوك في الحياة اليومية وفقًا للمبادئ الإسلامية.", "category": "أسلوب الحياة" },
+      "Duas": { "title": "أدعية يومية", "description": "مجموعة من الأدعية الهامة لمختلف المناسبات.", "category": "الأدعية" }
     }
   },
   "MultimediaPage": {
-    "title": "Multimedia Section",
-    "description": "Engage with our collection of audio sermons, video interviews, and oral histories.",
-    "watchNow": "Watch Now",
-    "listenNow": "Listen Now",
+    "title": "قسم الوسائط المتعددة",
+    "description": "تفاعل مع مجموعتنا من الخطب الصوتية ومقابلات الفيديو والتواريخ الشفوية.",
+    "watchNow": "شاهد الآن",
+    "listenNow": "استمع الآن",
     "items": {
-      "SermonPatience": { "title": "Sermon: The Importance of Patience", "description": "An inspiring sermon by Sheikh Jamal on the virtues of Sabr in Islam.", "type": "Audio Sermon", "aiHint": "mosque interior" },
-      "InterviewHistorian": { "title": "Interview with a Historian", "description": "A video interview discussing the history of Islam in the Oromo region.", "type": "Video Interview", "aiHint": "historian portrait" },
-      "OralHistoryGrandmother": { "title": "Oral History: A Grandmother's Tale", "description": "Listen to a moving oral history from a community elder about life in the past.", "type": "Oral History", "aiHint": "elderly woman" },
-      "QuranRecitation": { "title": "Qur'an Recitation: Surah Al-Kahf", "description": "A beautiful recitation of Surah Al-Kahf by a renowned local Qari.", "type": "Recitation", "aiHint": "quran calligraphy" }
+      "SermonPatience": { "title": "خطبة: أهمية الصبر", "description": "خطبة ملهمة للشيخ جمال عن فضائل الصبر في الإسلام.", "type": "خطبة صوتية", "aiHint": "داخل المسجد" },
+      "InterviewHistorian": { "title": "مقابلة مع مؤرخ", "description": "مقابلة فيديو تناقش تاريخ الإسلام في منطقة أورومو.", "type": "مقابلة فيديو", "aiHint": "صورة مؤرخ" },
+      "OralHistoryGrandmother": { "title": "تاريخ شفهي: حكاية جدة", "description": "استمع إلى تاريخ شفهي مؤثر من شيخ مجتمعي حول الحياة في الماضي.", "type": "تاريخ شفهي", "aiHint": "امرأة مسنة" },
+      "QuranRecitation": { "title": "تلاوة قرآنية: سورة الكهف", "description": "تلاوة جميلة لسورة الكهف بصوت قارئ محلي مشهور.", "type": "تلاوة", "aiHint": "الخط القرآني" }
     }
   },
   "AskImamPage": {
-    "title": "Ask the Imam",
-    "description": "Pose your religious questions and receive thoughtful answers from our AI-powered tool.",
-    "cardTitle": "Your Question",
-    "cardDescription": "Please be clear and concise. Your question will be handled with confidentiality.",
-    "questionLabel": "Question",
-    "questionPlaceholder": "Type your question here...",
-    "languageLabel": "Language of Question",
-    "languagePlaceholder": "Select a language",
-    "submitButton": "Submit Question",
-    "submittingButton": "Submitting...",
-    "answerCardTitle": "Answer from the Imam",
+    "title": "اسأل الإمام",
+    "description": "اطرح أسئلتك الدينية واحصل على إجابات مدروسة من أداتنا المدعومة بالذكاء الاصطناعي.",
+    "cardTitle": "سؤالك",
+    "cardDescription": "يرجى أن تكون واضحًا وموجزًا. سيتم التعامل مع سؤالك بسرية.",
+    "questionLabel": "السؤال",
+    "questionPlaceholder": "اكتب سؤالك هنا...",
+    "languageLabel": "لغة السؤال",
+    "languagePlaceholder": "اختر لغة",
+    "submitButton": "إرسال السؤال",
+    "submittingButton": "جارٍ الإرسال...",
+    "answerCardTitle": "إجابة من الإمام",
     "formMessages": {
-        "questionMin": "Question must be at least 10 characters long.",
-        "languageRequired": "Please select a language."
+      "questionMin": "يجب أن يكون السؤال 10 أحرف على الأقل.",
+      "languageRequired": "يرجى اختيار لغة."
     }
   },
   "Languages": {
-      "en": "English",
-      "ar": "العربية",
-      "am": "Amharic",
-      "om": "Afaan Oromoo",
-      "so": "Somali"
+    "en": "English",
+    "ar": "العربية",
+    "am": "Amharic",
+    "om": "Afaan Oromoo",
+    "so": "Somali"
   }
 }

@@ -1,125 +1,126 @@
+
 {
   "Metadata": {
-    "title": "Baraka Hub",
-    "description": "A digital platform for the Ethiopian Muslim Community."
+    "title": "ባራካ ሀብ",
+    "description": "ለኢትዮጵያ ሙስሊም ማህበረሰብ የተዘጋጀ ዲጂታል መድረክ።"
   },
   "Header": {
-    "archive": "Archive",
-    "education": "Education",
-    "community": "Community",
-    "multimedia": "Multimedia",
-    "askTheImam": "Ask The Imam",
-    "changeLanguage": "Change language",
-    "openMenu": "Open menu"
+    "archive": "ማህደር",
+    "education": "ትምህርት",
+    "community": "ማህበረሰብ",
+    "multimedia": "መልቲሚዲያ",
+    "askTheImam": "ኢማሙን ይጠይቁ",
+    "changeLanguage": "ቋንቋ ቀይር",
+    "openMenu": "ምናሌ ክፈት"
   },
   "Footer": {
-    "tagline": "A digital platform dedicated to the Ethiopian Muslim Community.",
-    "subscribeTitle": "Subscribe to our Newsletter",
-    "subscribePlaceholder": "Enter your email",
-    "subscribeButton": "Subscribe",
-    "subscribeDescription": "Get updates on new content and events.",
-    "followUs": "Follow Us",
-    "copyright": "Baraka Hub. All Rights Reserved."
+    "tagline": "ለኢትዮጵያ ሙስሊም ማህበረሰብ የተሰጠ ዲጂታል መድረክ።",
+    "subscribeTitle": "ለጋዜጣችን ይመዝገቡ",
+    "subscribePlaceholder": "ኢሜልዎን ያስገቡ",
+    "subscribeButton": "ይመዝገቡ",
+    "subscribeDescription": "ስለ አዲስ ይዘት እና ክስተቶች ዝማኔዎችን ያግኙ።",
+    "followUs": "ይከተሉን",
+    "copyright": "ባራካ ሀብ። ሁሉም መብቶች የተጠበቁ ናቸው።"
   },
   "HomePage": {
-    "heroTitle": "Welcome to Baraka Hub",
-    "heroSubtitle": "Preserving our heritage, enriching our future. A digital home for the Ethiopian Muslim Community.",
-    "exploreArchive": "Explore Archive",
-    "learnMore": "Learn More",
-    "featuresTitle": "Our Features",
+    "heroTitle": "እንኳን ወደ ባራካ ሀብ በደህና መጡ",
+    "heroSubtitle": "ቅጥታችንን መጠበቅ፣ የወደፊታችንን ማበልጸግ። ለኢትዮጵያ ሙስሊም ማህበረሰብ ዲጂታል ቤት።",
+    "exploreArchive": "ማህደርን ያስሱ",
+    "learnMore": "የበለጠ ይወቁ",
+    "featuresTitle": "የእኛ ገጽታዎች",
     "featureCards": {
       "archive": {
-        "title": "Digital Archive",
-        "description": "Explore historical photos, documents, and stories from Ethiopian Muslim communities."
+        "title": "ዲጂታል ማህደር",
+        "description": "ከኢትዮጵያ ሙስሊም ማህበረሰቦች የታሪክ ፎቶዎችን፣ ሰነዶችን እና ታሪኮችን ያስሱ።"
       },
       "education": {
-        "title": "Islamic Education",
-        "description": "Access Quran, Hadith, Fiqh articles, and more educational resources."
+        "title": "የእስልምና ትምህርት",
+        "description": "የቁርኣን፣ የሐዲስ፣ የፊቅህ ጽሑፎችን እና ተጨማሪ የትምህርት ሀብቶችን ያግኙ።"
       },
       "community": {
-        "title": "Community News & Events",
-        "description": "Stay updated on prayer times, local events, and community announcements."
+        "title": "የማህበረሰብ ዜና እና ክስተቶች",
+        "description": "በጸሎት ጊዜያት、በአካባቢያዊ ዝግጅቶች እና በማህበረሰብ ማስታወቂያዎች ላይ እንደተዘመኑ ይቆዩ።"
       },
       "multimedia": {
-        "title": "Multimedia",
-        "description": "Listen to audio sermons, watch video interviews, and explore oral histories."
+        "title": "መልቲሚዲያ",
+        "description": "የድምጽ ስብከቶችን ያዳምጡ、የቪዲዮ ቃለመጠይቆችን ይመልከቱ እና የቃል ታሪኮችን ያስሱ።"
       }
     },
     "askImamCta": {
-      "title": "Have a Question?",
-      "description": "Use our AI-powered tool to get answers to your religious inquiries, guided by Islamic knowledge.",
-      "button": "Ask the Imam"
+      "title": "ጥያቄ አለዎት?",
+      "description": "በእስላማዊ እውቀት በመመራት ለሃይማኖታዊ ጥያቄዎችዎ መልስ ለማግኘት የእኛን AI-የተጎላበተ መሳሪያ ይጠቀሙ።",
+      "button": "ኢማሙን ይጠይቁ"
     }
   },
   "ArchivePage": {
-    "title": "Digital Archive",
-    "description": "Preserving and showcasing the rich history of Ethiopian Muslim communities.",
+    "title": "ዲጂታል ማህደር",
+    "description": "የኢትዮጵያ ሙስሊም ማህበረሰቦችን የበለጸገ ታሪክ መጠበቅ እና ማሳየት።",
     "items": {
-      "AnwarMosqueArchives": { "title": "Anwar Mosque Archives", "description": "Historical documents from the establishment of Anwar Mosque in Addis Ababa.", "category": "Documents", "aiHint": "old mosque" },
-      "HarariWeddingAttire": { "title": "Harari Wedding Attire", "description": "Photographs of traditional wedding attire from the Harari region, circa 1950.", "category": "Photos", "aiHint": "traditional wedding" },
-      "SomaliElderInterview": { "title": "Somali Elder Interview", "description": "Oral history recording of a respected community elder from the Somali region.", "category": "Oral History", "aiHint": "elder person" },
-      "StudentUnionNewsletter": { "title": "Student Union Newsletter", "description": "A collection of newsletters from Muslim student unions in the 1970s.", "category": "Publications", "aiHint": "old newspaper" },
-      "AncientQuranicManuscript": { "title": "Ancient Quranic Manuscript", "description": "Digitized pages from a 15th-century Quranic manuscript found in a rural village.", "category": "Manuscripts", "aiHint": "ancient manuscript" },
-      "AfarCommunityGathering": { "title": "Afar Community Gathering", "description": "Photographs capturing a significant community event in the Afar region.", "category": "Photos", "aiHint": "community gathering" }
+      "AnwarMosqueArchives": { "title": "የአንዋር መስጊድ ማህደሮች", "description": "በአዲስ አበባ አንዋር መስጊድ ከተቋቋመበት ጊዜ ጀምሮ ያሉ ታሪካዊ ሰነዶች።", "category": "ሰነዶች", "aiHint": "የድሮ መስጊድ" },
+      "HarariWeddingAttire": { "title": "የሐረሪ የሰርግ ልብስ", "description": "ከ1950ዎቹ ጀምሮ ከሐረሪ ክልል የተገኙ ባህላዊ የሰርግ ልብሶች ፎቶግራፎች።", "category": "ፎቶዎች", "aiHint": "ባህላዊ ሰርግ" },
+      "SomaliElderInterview": { "title": "የሶማሌ ሽማግሌ ቃለ መጠይቅ", "description": "ከሶማሌ ክልል የተከበሩ የማህበረሰብ ሽማግሌ የቃል ታሪክ ቀረጻ።", "category": "የቃል ታሪክ", "aiHint": "አረጋዊ ሰው" },
+      "StudentUnionNewsletter": { "title": "የተማሪዎች ህብረት ጋዜጣ", "description": "በ1970ዎቹ ከሙስሊም ተማሪዎች ማህበራት የተገኙ የዜና መጽሄቶች ስብስብ።", "category": "ህትመቶች", "aiHint": "የድሮ ጋዜጣ" },
+      "AncientQuranicManuscript": { "title": "የጥንት የቁርኣን የእጅ ጽሑፍ", "description": "በገጠር መንደር ውስጥ ከተገኘው የ15ኛው ክፍለ ዘመን የቁርኣን የእጅ ጽሑፍ ዲጂታል የተደረጉ ገጾች።", "category": "የእጅ ጽሑፎች", "aiHint": "የጥንት የእጅ ጽሑፍ" },
+      "AfarCommunityGathering": { "title": "የአፋር ማህበረሰብ ስብስብ", "description": "በአፋር ክልል ውስጥ አንድ ጉልህ የማህበረሰብ ክስተት የሚይዙ ፎቶግራፎች።", "category": "ፎቶዎች", "aiHint": "የማህበረሰብ ስብስብ" }
     }
   },
   "CommunityPage": {
-    "title": "Community News & Events",
-    "description": "Stay connected with the latest happenings in our community.",
+    "title": "የማህበረሰብ ዜና እና ክስተቶች",
+    "description": "በማህበረሰባችን ውስጥ ካሉ የቅርብ ጊዜ ክስተቶች ጋር እንደተገናኙ ይቆዩ።",
     "events": {
-      "EidPrayer": { "title": "Eid al-Adha Prayer Schedule", "description": "Join us for the community Eid prayer. Please bring your own prayer mat.", "date": "June 16, 2024", "time": "8:00 AM", "location": "Anwar Mosque, Addis Ababa", "category": "Religious Event" },
-      "YouthWorkshop": { "title": "Youth Leadership Workshop", "description": "A workshop aimed at empowering the next generation of community leaders.", "date": "July 5, 2024", "time": "2:00 PM - 5:00 PM", "location": "Community Center Hall", "category": "Workshop" },
-      "TafsirCircle": { "title": "Weekly Tafsir Circle", "description": "Join Sheikh Abdulrahman for the weekly Quran tafsir session after Isha prayer.", "date": "Every Friday", "time": "8:30 PM", "location": "Online via Zoom", "category": "Lecture" },
-      "CulturalFestival": { "title": "Harari Cultural Festival", "description": "Celebrate the rich culture of the Harari people with food, music, and art.", "date": "August 12, 2024", "time": "10:00 AM onwards", "location": "Harar City Park", "category": "Cultural Event" }
+      "EidPrayer": { "title": "የኢድ አል-አድሃ የጸሎት ፕሮግራም", "description": "ለማህበረሰብ የኢድ ጸሎት ይቀላቀሉን። እባክዎ የራስዎን የጸሎት ምንጣፍ ይዘው ይምጡ።", "date": "ሰኔ 16፣ 2024", "time": "8:00 AM", "location": "አንዋር መስጊድ፣ አዲስ አበባ", "category": "ሃይማኖታዊ ክስተት" },
+      "YouthWorkshop": { "title": "የወጣቶች አመራር ወርክሾፕ", "description": "ቀጣዩን የማህበረሰብ መሪዎችን ለማብቃት ያለመ ወርክሾፕ።", "date": "ሐምሌ 5፣ 2024", "time": "2:00 PM - 5:00 PM", "location": "የማህበረሰብ ማዕከል አዳራሽ", "category": "ወርክሾፕ" },
+      "TafsirCircle": { "title": "ሳምንታዊ የተፍሲር ክበብ", "description": "ከኢሻ ሶላት በኋላ ለሳምንታዊ የቁርኣን ተፍሲር ክፍለ ጊዜ ከሼክ አብዱራህማን ጋር ይቀላቀሉ።", "date": "አርብ ሁሉ", "time": "8:30 PM", "location": "በመስመር ላይ በ Zoom በኩል", "category": "ንግግር" },
+      "CulturalFestival": { "title": "የሐረሪ የባህል ፌስቲቫል", "description": "የሐረሪ ህዝብን የበለጸገ ባህል በምግብ፣ በሙዚቃ እና በኪነጥበብ ያክብሩ።", "date": "ነሐሴ 12፣ 2024", "time": "ከጠዋቱ 10:00 ጀምሮ", "location": "ሐረር ከተማ ፓርክ", "category": "የባህል ክስተት" }
     }
   },
   "EducationPage": {
-    "title": "Islamic Education Hub",
-    "description": "Enrich your knowledge with our curated collection of Islamic resources.",
-    "readMore": "Read More →",
+    "title": "የእስልምና ትምህርት ማዕከል",
+    "description": "ከተመረጡት የእስልምና ሀብቶች ስብስባችን ጋር እውቀትዎን ያበልጽጉ።",
+    "readMore": "የበለጠ ያንብቡ →",
     "topics": {
-      "QuranTafsir": { "title": "Quran Tafsir Series", "description": "In-depth commentary and interpretation of the Holy Quran, from beginner to advanced levels.", "category": "Quran" },
-      "Fiqh": { "title": "Fiqh & Madhahib", "description": "Explore local interpretations of Islamic jurisprudence across different schools of thought.", "category": "Fiqh" },
-      "Hadith": { "title": "Hadith Studies", "description": "A collection of prophetic traditions with explanations and context.", "category": "Hadith" },
-      "Khutbahs": { "title": "Friday Khutbahs", "description": "Access written and audio versions of weekly sermons in multiple languages.", "category": "Sermons" },
-      "Etiquette": { "title": "Islamic Etiquette", "description": "Localized guides on manners and conduct in daily life according to Islamic principles.", "category": "Lifestyle" },
-      "Duas": { "title": "Daily Duas", "description": "A compilation of important supplications for various occasions.", "category": "Duas" }
+      "QuranTafsir": { "title": "የቁርኣን ተፍሲር ተከታታይ", "description": "ከጀማሪ እስከ ከፍተኛ ደረጃ ድረስ ያለው የቅዱስ ቁርኣን ጥልቅ አስተያየት እና ትርጓሜ።", "category": "ቁርኣን" },
+      "Fiqh": { "title": "ፊቅህ እና መዝሀቦች", "description": "በተለያዩ የአስተሳሰብ ትምህርት ቤቶች ውስጥ ያሉ የአካባቢ እስላማዊ የሕግ ትርጓሜዎችን ያስሱ።", "category": "ፊቅህ" },
+      "Hadith": { "title": "የሐዲስ ጥናቶች", "description": "ከማብራሪያ እና አውድ ጋር የነብያዊ ወጎች ስብስብ።", "category": "ሐዲስ" },
+      "Khutbahs": { "title": "የአርብ ኹጥባዎች", "description": "በበርካታ ቋንቋዎች የሳምንታዊ ስብከቶችን የተፃፉ እና የድምጽ ስሪቶችን ያግኙ።", "category": "ስብከቶች" },
+      "Etiquette": { "title": "የእስልምና ስነምግባር", "description": "በእስላማዊ መርሆዎች መሰረት በዕለት ተዕለት ሕይወት ውስጥ በምግባር እና በምግባር ላይ ያሉ የአካባቢ መመሪያዎች።", "category": "የአኗኗር ዘይቤ" },
+      "Duas": { "title": "የዕለት ዱዓዎች", "description": "ለተለያዩ አጋጣሚዎች ጠቃሚ የሆኑ ዱዓዎች ስብስብ።", "category": "ዱዓዎች" }
     }
   },
   "MultimediaPage": {
-    "title": "Multimedia Section",
-    "description": "Engage with our collection of audio sermons, video interviews, and oral histories.",
-    "watchNow": "Watch Now",
-    "listenNow": "Listen Now",
+    "title": "የመልቲሚዲያ ክፍል",
+    "description": "ከድምጽ ስብከቶች፣ ከቪዲዮ ቃለመጠይቆች እና ከቃል ታሪኮች ስብስባችን ጋር ይሳተፉ።",
+    "watchNow": "አሁን ይመልከቱ",
+    "listenNow": "አሁን ያዳምጡ",
     "items": {
-      "SermonPatience": { "title": "Sermon: The Importance of Patience", "description": "An inspiring sermon by Sheikh Jamal on the virtues of Sabr in Islam.", "type": "Audio Sermon", "aiHint": "mosque interior" },
-      "InterviewHistorian": { "title": "Interview with a Historian", "description": "A video interview discussing the history of Islam in the Oromo region.", "type": "Video Interview", "aiHint": "historian portrait" },
-      "OralHistoryGrandmother": { "title": "Oral History: A Grandmother's Tale", "description": "Listen to a moving oral history from a community elder about life in the past.", "type": "Oral History", "aiHint": "elderly woman" },
-      "QuranRecitation": { "title": "Qur'an Recitation: Surah Al-Kahf", "description": "A beautiful recitation of Surah Al-Kahf by a renowned local Qari.", "type": "Recitation", "aiHint": "quran calligraphy" }
+      "SermonPatience": { "title": "ስብከት፡ የትዕግስት አስፈላጊነት", "description": "በእስልምና ውስጥ ስለ ሰብር በጎነት በሼክ ጀማል የተደረገ አነቃቂ ስብከት።", "type": "የድምጽ ስብከት", "aiHint": "የመስጊድ ውስጥ" },
+      "InterviewHistorian": { "title": "ከታሪክ ምሁር ጋር የተደረገ ቃለ ምልልስ", "description": "በኦሮሞ ክልል ስለ እስልምና ታሪክ የሚወያይ የቪዲዮ ቃለ ምልልስ።", "type": "የቪዲዮ ቃለ ምልልስ", "aiHint": "የታሪክ ምሁር ምስል" },
+      "OralHistoryGrandmother": { "title": "የቃል ታሪክ፡ የአያት ተረት", "description": "ስለ ቀድሞ ህይወት ከማህበረሰብ ሽማግሌ ልብ የሚነካ የቃል ታሪክ ያዳምጡ።", "type": "የቃል ታሪክ", "aiHint": "አሮጊት ሴት" },
+      "QuranRecitation": { "title": "የቁርኣን ንባብ፡ ሱራ አል-ካህፍ", "description": "በአንድ ታዋቂ የአገር ውስጥ ቃሪ የሚያምር የሱራ አል-ካህፍ ንባብ።", "type": "ንባብ", "aiHint": "የቁርኣን ካሊግራፊ" }
     }
   },
   "AskImamPage": {
-    "title": "Ask the Imam",
-    "description": "Pose your religious questions and receive thoughtful answers from our AI-powered tool.",
-    "cardTitle": "Your Question",
-    "cardDescription": "Please be clear and concise. Your question will be handled with confidentiality.",
-    "questionLabel": "Question",
-    "questionPlaceholder": "Type your question here...",
-    "languageLabel": "Language of Question",
-    "languagePlaceholder": "Select a language",
-    "submitButton": "Submit Question",
-    "submittingButton": "Submitting...",
-    "answerCardTitle": "Answer from the Imam",
+    "title": "ኢማሙን ይጠይቁ",
+    "description": "የሃይማኖታዊ ጥያቄዎችዎን ይጠይቁ እና ከAI-የተጎላበተው መሣሪያችን አሳቢ መልሶችን ያግኙ።",
+    "cardTitle": "የእርስዎ ጥያቄ",
+    "cardDescription": "እባክዎን ግልጽ እና አጭር ይሁኑ። ጥያቄዎ በሚስጥር ይያዛል።",
+    "questionLabel": "ጥያቄ",
+    "questionPlaceholder": "ጥያቄዎን እዚህ ይተይቡ...",
+    "languageLabel": "የጥያቄ ቋንቋ",
+    "languagePlaceholder": "ቋንቋ ይምረጡ",
+    "submitButton": "ጥያቄ አስገባ",
+    "submittingButton": "በማስገባት ላይ...",
+    "answerCardTitle": "ከኢማሙ የተሰጠ መልስ",
     "formMessages": {
-        "questionMin": "Question must be at least 10 characters long.",
-        "languageRequired": "Please select a language."
+      "questionMin": "ጥያቄ ቢያንስ 10 ፊደላት መሆን አለበት።",
+      "languageRequired": "እባክዎ ቋንቋ ይምረጡ።"
     }
   },
   "Languages": {
-      "en": "English",
-      "ar": "العربية",
-      "am": "Amharic",
-      "om": "Afaan Oromoo",
-      "so": "Somali"
+    "en": "English",
+    "ar": "العربية",
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo",
+    "so": "Soomaali"
   }
 }

@@ -1,9 +1,9 @@
 import type { SVGProps } from "react";
 
 export const StarAndCrescent = (props: SVGProps<SVGSVGElement>) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" {...props}>
-      <path d="M 50 0 A 50 50 0 1 0 50 100 A 50 50 0 1 0 50 0 Z M 50 10 A 40 40 0 1 1 50 90 A 40 40 0 1 1 50 10 Z"/>
-      <path d="M 72.5 50 L 60 55 L 55 70 L 50 55 L 35 50 L 50 45 L 55 30 L 60 45 Z"/>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
+      <path d="m14.29 6.2-3.87 3.87L12 14.13l1.58-1.58L16.5 10l-2.21-3.8zM16.5 10l-2.92 1.71 1.06 3.16 2.21-3.8-1.06-3.16z"/>
     </svg>
 );
 

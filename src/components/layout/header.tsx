@@ -4,7 +4,7 @@ import { Link, usePathname, useRouter } from '@/navigation';
 import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Globe, StarAndCrescent } from '@/components/icons';
+import { Menu, Globe, MoonStar } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -48,7 +48,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
-          <StarAndCrescent className="h-8 w-8 text-primary" />
+          <MoonStar className="h-8 w-8 text-primary" />
           <span className="font-headline text-2xl font-bold text-accent">Baraka Hub</span>
         </Link>
 
@@ -87,7 +87,7 @@ export default function Header() {
             <SheetContent side="right">
               <div className="flex flex-col gap-6 p-6">
                 <Link href="/" className="flex items-center gap-2" onClick={() => setSheetOpen(false)}>
-                  <StarAndCrescent className="h-8 w-8 text-primary" />
+                  <MoonStar className="h-8 w-8 text-primary" />
                   <span className="font-headline text-2xl font-bold text-accent">Baraka Hub</span>
                 </Link>
                 <nav className="flex flex-col gap-4">

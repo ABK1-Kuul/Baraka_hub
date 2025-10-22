@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/navigation';
-import { StarAndCrescent } from '../icons';
+import { MoonStar } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const TwitterIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -45,7 +45,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="flex flex-col items-start">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <StarAndCrescent className="h-8 w-8 text-primary" />
+              <MoonStar className="h-8 w-8 text-primary" />
               <span className="font-headline text-2xl font-bold text-accent">Baraka Hub</span>
             </Link>
             <p className="text-foreground/70 text-sm">{t('tagline')}</p>

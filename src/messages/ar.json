@@ -11,7 +11,9 @@
     "multimedia": "الوسائط المتعددة",
     "askTheImam": "اسأل الإمام",
     "changeLanguage": "تغيير اللغة",
-    "openMenu": "فتح القائمة"
+    "openMenu": "فتح القائمة",
+    "mobileMenuTitle": "القائمة",
+    "mobileMenuDescription": "تصفح أقسام بركة هب."
   },
   "Footer": {
     "tagline": "منصة رقمية مخصصة للمجتمع المسلم الإثيوبي.",

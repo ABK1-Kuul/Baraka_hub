@@ -11,7 +11,9 @@
     "multimedia": "Miidiyaa Danuu",
     "askTheImam": "Imaama Gaafadhu",
     "changeLanguage": "Afaan jijjiiri",
-    "openMenu": "Gabatee bani"
+    "openMenu": "Gabatee bani",
+    "mobileMenuTitle": "Gabatee",
+    "mobileMenuDescription": "Kutaawwan Baraka Hub keessa daawwadhaa."
   },
   "Footer": {
     "tagline": "Waltajjii dijitaalaa hawaasa muslima Itoophiyaatiif oole.",

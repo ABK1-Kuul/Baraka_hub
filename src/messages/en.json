@@ -1,3 +1,4 @@
+
 {
   "Metadata": {
     "title": "Baraka Hub",
@@ -10,7 +11,9 @@
     "multimedia": "Multimedia",
     "askTheImam": "Ask The Imam",
     "changeLanguage": "Change language",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "mobileMenuTitle": "Menu",
+    "mobileMenuDescription": "Navigate through the sections of Baraka Hub."
   },
   "Footer": {
     "tagline": "A digital platform dedicated to the Ethiopian Muslim Community.",

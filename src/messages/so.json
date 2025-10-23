@@ -11,7 +11,9 @@
     "multimedia": "Warbaahin Badan",
     "askTheImam": "Weydii Imaamka",
     "changeLanguage": "Beddel luqadda",
-    "openMenu": "Fur liiska"
+    "openMenu": "Fur liiska",
+    "mobileMenuTitle": "Liiska",
+    "mobileMenuDescription": "Dhex mar qaybaha Baraka Hub."
   },
   "Footer": {
     "tagline": "Madal dhijitaal ah oo u heellan bulshada muslimiinta Itoobiya.",

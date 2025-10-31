@@ -1,8 +1,12 @@
-import { getMessages, getTranslations, unstable_setRequestLocale } from 'next-intl/server';
-import { NextIntlClientProvider } from 'next-intl';
+import { unstable_setRequestLocale } from 'next-intl/server';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
-import { Toaster } from '@/components/ui/toaster';
+
+const locales = ['en', 'ar', 'am', 'om', 'so'];
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
 
 export default async function LocaleLayout({
   children,
@@ -12,16 +16,12 @@ export default async function LocaleLayout({
   params: { locale: string };
 }>) {
   unstable_setRequestLocale(locale);
-  const messages = await getMessages();
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
-      <div className="flex flex-col min-h-screen">
-        <Header />
-        <main className="flex-grow">{children}</main>
-        <Footer />
-      </div>
-      <Toaster />
-    </NextIntlClientProvider>
+    <div className="flex flex-col min-h-screen">
+      <Header />
+      <main className="flex-grow">{children}</main>
+      <Footer />
+    </div>
   );
 }

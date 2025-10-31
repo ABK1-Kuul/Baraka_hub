@@ -22,7 +22,11 @@
     "subscribeButton": "ይመዝገቡ",
     "subscribeDescription": "ስለ አዲስ ይዘት እና ክስተቶች ዝማኔዎችን ያግኙ።",
     "followUs": "ይከተሉን",
-    "copyright": "ባራካ ሀብ። ሁሉም መብቶች የተጠበቁ ናቸው።"
+    "copyright": "ባራካ ሀብ። ሁሉም መብቶች የተጠበቁ ናቸው።",
+    "admin": {
+      "title": "አስተዳዳሪ",
+      "link": "ወደ ዳሽቦርድ ይሂዱ"
+    }
   },
   "HomePage": {
     "heroTitle": "እንኳን ወደ ባራካ ሀብ በደህና መጡ",
@@ -117,6 +121,30 @@
       "questionMin": "ጥያቄ ቢያንስ 10 ፊደላት መሆን አለበት።",
       "languageRequired": "እባክዎ ቋንቋ ይምረጡ።"
     }
+  },
+  "AdminPage": {
+    "title": "ዳሽቦርድ",
+    "stats": {
+      "archiveItems": "የማህደር ዕቃዎች",
+      "educationTopics": "የትምህርት ርዕሶች",
+      "communityEvents": "የማህበረሰብ ክስተቶች",
+      "multimediaEntries": "የመልቲሚዲያ ግቤቶች",
+      "inquiries": "የ AI ጥያቄዎች"
+    },
+    "welcome": {
+      "title": "ወደ አስተዳዳሪ ዳሽቦርድ እንኳን በደህና መጡ",
+      "description": "ይህ የባራካ ሀብ ይዘትን ለማስተዳደር የእርስዎ መቆጣጠሪያ ማዕከል ነው።",
+      "content": "የተለያዩ የድር ጣቢያውን ክፍሎች ለማስተዳደር በግራ በኩል ያለውን አሰሳ መጠቀም ይችላሉ። ተጨማሪ ባህሪያት በቅርቡ ይታከላሉ።"
+    }
+  },
+  "AdminSidebar": {
+    "dashboard": "ዳሽቦርድ",
+    "archive": "ማህደር",
+    "education": "ትምህርት",
+    "community": "ማህበረሰብ",
+    "multimedia": "መልቲሚዲያ",
+    "inquiries": "ጥያቄዎች",
+    "backToSite": "ወደ ጣቢያው ይመለሱ"
   },
   "Languages": {
     "en": "English",

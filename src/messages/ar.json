@@ -22,7 +22,11 @@
     "subscribeButton": "اشتراك",
     "subscribeDescription": "احصل على تحديثات حول المحتوى الجديد والأحداث.",
     "followUs": "تابعنا",
-    "copyright": "بركة هب. جميع الحقوق محفوظة."
+    "copyright": "بركة هب. جميع الحقوق محفوظة.",
+    "admin": {
+      "title": "الإدارة",
+      "link": "اذهب إلى لوحة التحكم"
+    }
   },
   "HomePage": {
     "heroTitle": "مرحبًا بكم في بركة هب",
@@ -117,6 +121,30 @@
       "questionMin": "يجب أن يكون السؤال 10 أحرف على الأقل.",
       "languageRequired": "يرجى اختيار لغة."
     }
+  },
+  "AdminPage": {
+    "title": "لوحة التحكم",
+    "stats": {
+      "archiveItems": "عناصر الأرشيف",
+      "educationTopics": "مواضيع التعليم",
+      "communityEvents": "أحداث المجتمع",
+      "multimediaEntries": "إدخالات الوسائط المتعددة",
+      "inquiries": "استفسارات الذكاء الاصطناعي"
+    },
+    "welcome": {
+      "title": "مرحبًا بك في لوحة تحكم الإدارة",
+      "description": "هذا هو مركز التحكم الخاص بك لإدارة محتوى بركة هب.",
+      "content": "يمكنك استخدام التنقل على اليسار لإدارة أقسام مختلفة من الموقع. سيتم إضافة المزيد من الميزات قريبًا."
+    }
+  },
+  "AdminSidebar": {
+    "dashboard": "لوحة التحكم",
+    "archive": "الأرشيف",
+    "education": "التعليم",
+    "community": "المجتمع",
+    "multimedia": "الوسائط المتعددة",
+    "inquiries": "الاستفسارات",
+    "backToSite": "العودة إلى الموقع"
   },
   "Languages": {
     "en": "English",

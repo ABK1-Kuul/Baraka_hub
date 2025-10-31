@@ -22,7 +22,11 @@
     "subscribeButton": "Galmaa'aa",
     "subscribeDescription": "Qabiyyee fi taateewwan haaraa irratti odeeffannoo argadhaa.",
     "followUs": "Nu Hordofaa",
-    "copyright": "Baraka Hub. Mirgi hundi seeraan eegamaadha."
+    "copyright": "Baraka Hub. Mirgi hundi seeraan eegamaadha.",
+    "admin": {
+      "title": "Geggeessaa",
+      "link": "Gara Daashbordii Deemi"
+    }
   },
   "HomePage": {
     "heroTitle": "Gara Baraka Hub Nagaan Dhuftan",
@@ -117,6 +121,30 @@
       "questionMin": "Gaaffiin yoo xiqqaate qubee 10 qabaachuu qaba.",
       "languageRequired": "Maaloo afaan filadhaa."
     }
+  },
+  "AdminPage": {
+    "title": "Daashbordii",
+    "stats": {
+      "archiveItems": "Meeshaalee Kuusaa",
+      "educationTopics": "Mata dureewwan Barnootaa",
+      "communityEvents": "Taateewwan Hawaasaa",
+      "multimediaEntries": "Galmeewwan Miidiyaa Danuu",
+      "inquiries": "Gaaffiiwwan AI"
+    },
+    "welcome": {
+      "title": "Gara Daashbordii Bulchiinsaa Nagaan Dhuftan",
+      "description": "Kun giddugala to'annoo keessan kan qabiyyee Baraka Hub bulchuuf gargaarudha.",
+      "content": "Kutaawwan weebsaayitii adda addaa bulchuuf karaa bitaa fayyadamuu dandeessu. Amaloonni dabalataa dhiheenyatti ni dabalamu."
+    }
+  },
+  "AdminSidebar": {
+    "dashboard": "Daashbordii",
+    "archive": "Kuusaa",
+    "education": "Barnoota",
+    "community": "Hawaasa",
+    "multimedia": "Miidiyaa Danuu",
+    "inquiries": "Gaaffiiwwan",
+    "backToSite": "Gara Weebsaayitiitti Deebi'i"
   },
   "Languages": {
     "en": "English",

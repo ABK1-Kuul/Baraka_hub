@@ -10,6 +10,7 @@ export const pathnames = {
   '/community': '/community',
   '/multimedia': '/multimedia',
   '/ask-imam': '/ask-imam',
+  '/admin': '/admin',
 } as const;
 
 export const {Link, redirect, usePathname, useRouter} =

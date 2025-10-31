@@ -22,7 +22,11 @@
     "subscribeButton": "Subscribe",
     "subscribeDescription": "Get updates on new content and events.",
     "followUs": "Follow Us",
-    "copyright": "Baraka Hub. All Rights Reserved."
+    "copyright": "Baraka Hub. All Rights Reserved.",
+    "admin": {
+      "title": "Admin",
+      "link": "Go to Dashboard"
+    }
   },
   "HomePage": {
     "heroTitle": "Welcome to Baraka Hub",
@@ -117,6 +121,30 @@
         "questionMin": "Question must be at least 10 characters long.",
         "languageRequired": "Please select a language."
     }
+  },
+  "AdminPage": {
+    "title": "Dashboard",
+    "stats": {
+      "archiveItems": "Archive Items",
+      "educationTopics": "Education Topics",
+      "communityEvents": "Community Events",
+      "multimediaEntries": "Multimedia Entries",
+      "inquiries": "AI Inquiries"
+    },
+    "welcome": {
+      "title": "Welcome to the Admin Dashboard",
+      "description": "This is your control center for managing the content of the Baraka Hub.",
+      "content": "You can use the navigation on the left to manage different sections of the website. More features will be added soon."
+    }
+  },
+  "AdminSidebar": {
+    "dashboard": "Dashboard",
+    "archive": "Archive",
+    "education": "Education",
+    "community": "Community",
+    "multimedia": "Multimedia",
+    "inquiries": "Inquiries",
+    "backToSite": "Back to site"
   },
   "Languages": {
       "en": "English",

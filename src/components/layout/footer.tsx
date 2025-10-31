@@ -52,7 +52,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-2">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               <div>
                 <h3 className="font-headline text-lg font-semibold text-accent mb-4">{t('subscribeTitle')}</h3>
                 <form onSubmit={handleSubscribe} className="flex gap-2">
@@ -69,6 +69,12 @@ export default function Footer() {
                   <Link href="#" className="text-foreground/70 hover:text-primary"><FacebookIcon /></Link>
                   <Link href="#" className="text-foreground/70 hover:text-primary"><InstagramIcon /></Link>
                 </div>
+              </div>
+               <div>
+                <h3 className="font-headline text-lg font-semibold text-accent mb-4">{t('admin.title')}</h3>
+                <Button asChild variant="outline">
+                    <Link href="/admin">{t('admin.link')}</Link>
+                </Button>
               </div>
             </div>
           </div>

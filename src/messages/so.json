@@ -22,7 +22,11 @@
     "subscribeButton": "Isdiiwaangeli",
     "subscribeDescription": "Hel warbixinnada ku saabsan nuxurka cusub iyo dhacdooyinka.",
     "followUs": "Nagala soco",
-    "copyright": "Baraka Hub. Xuquuqda oo dhan way dhowrsan tahay."
+    "copyright": "Baraka Hub. Xuquuqda oo dhan way dhowrsan tahay.",
+    "admin": {
+      "title": "Maamulka",
+      "link": "Tag Dashboardka"
+    }
   },
   "HomePage": {
     "heroTitle": "Ku soo dhowow Baraka Hub",
@@ -117,6 +121,30 @@
       "questionMin": "Su'aashu waa inay ahaataa ugu yaraan 10 xaraf.",
       "languageRequired": "Fadlan dooro luqad."
     }
+  },
+  "AdminPage": {
+    "title": "Dashboard",
+    "stats": {
+      "archiveItems": "Qaybaha Kaydka",
+      "educationTopics": "Mawduucyada Waxbarashada",
+      "communityEvents": "Dhacdooyinka Bulshada",
+      "multimediaEntries": "Gelitaanka Warbaahinta Badan",
+      "inquiries": "Su'aalaha AI"
+    },
+    "welcome": {
+      "title": "Ku soo dhowow Dashboardka Maamulka",
+      "description": "Kani waa xaruntaada koontaroolka ee maaraynta nuxurka Baraka Hub.",
+      "content": "Waxaad isticmaali kartaa hagaha bidixda si aad u maamusho qaybaha kala duwan ee websaydka. Astaamo dheeri ah ayaa dhawaan lagu soo dari doonaa."
+    }
+  },
+  "AdminSidebar": {
+    "dashboard": "Dashboard",
+    "archive": "Kaydka",
+    "education": "Waxbarashada",
+    "community": "Bulshada",
+    "multimedia": "Warbaahin Badan",
+    "inquiries": "Su'aalaha",
+    "backToSite": "Ku noqo goobta"
   },
   "Languages": {
     "en": "English",

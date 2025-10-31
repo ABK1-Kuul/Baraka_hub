@@ -13,9 +13,9 @@ export default function AdminLayout({
 
   return (
     <SidebarProvider>
-        <div className="flex">
+        <div className="flex h-screen bg-background">
             <AdminSidebar/>
-            <main className="flex-1 p-6">
+            <main className="flex-1 p-6 overflow-auto">
                 {children}
             </main>
         </div>

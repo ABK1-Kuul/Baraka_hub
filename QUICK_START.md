@@ -63,7 +63,7 @@ npm run dev
 ## Default Credentials
 
 After seeding:
-- **Email:** admin@barakahub.com
+- **Email:** admin@barakahub.com // +251911234567
 - **Password:** admin123456
 
 ⚠️ **Change these in production!**

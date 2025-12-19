@@ -26,12 +26,24 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Separator } from '@/components/ui/separator';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import { adminApi, DashboardAnalytics, PaginatedResponse, AuditLog } from '@/lib/admin-api';
 import { formsApi, FormDetail, FormSummary, FormField as ApiFormField, FormFieldOption } from '@/lib/forms-api';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import type { FieldType } from '@shared/types';
 import type { LucideIcon } from 'lucide-react';
+import { OptionBuilder } from '@/components/option-builder';
+import { Option } from '@/components/option-builder/types';
+import { createOption } from '@/components/option-builder/utils';
+import { ResizableContainer } from '@/components/ui/resizable-panel';
 import {
   AlignLeft,
   Calendar,
@@ -827,10 +839,10 @@ type FieldCatalogItem = {
   icon: LucideIcon;
 };
 
-type BuilderField = ApiFormField & {
+type BuilderField = Omit<ApiFormField, 'options'> & {
   clientId: string;
   validation?: Record<string, any> | null;
-  options?: FormFieldOption[] | null;
+  options?: Option[] | null;
 };
 
 const initialBuilderMeta: BuilderMeta = {
@@ -894,9 +906,9 @@ const createFieldFromType = (type: FieldType): BuilderField => {
     validation: {},
     options: requiresOptions(type)
       ? [
-          { label: 'Option 1', value: 'option_1' },
-          { label: 'Option 2', value: 'option_2' },
-        ]
+        { label: 'Option 1', value: 'option_1' },
+        { label: 'Option 2', value: 'option_2' },
+      ]
       : undefined,
     metadata: type === 'REPEATABLE_SECTION' ? { repeatLabel: 'Repeat group' } : {},
   };
@@ -952,9 +964,32 @@ const sanitizeFieldsForPayload = (fields: BuilderField[]) =>
     required: field.required,
     order: index,
     validation: field.validation && Object.keys(field.validation).length ? field.validation : undefined,
-    options: field.options && field.options.length ? field.options : undefined,
+    options: field.options && field.options.length ? field.options.map(o => ({ label: o.label, value: o.value })) : undefined,
     metadata: field.metadata && Object.keys(field.metadata).length ? field.metadata : undefined,
   }));
+
+/**
+ * Convert FormFieldOption[] to Option[] for OptionBuilder
+ */
+const convertToOptionBuilderFormat = (options: FormFieldOption[] | Option[]): Option[] => {
+  if (!options || !Array.isArray(options)) return [];
+  // If already option builder format (has IDs), return as is
+  if (options.length > 0 && 'id' in options[0]) {
+    return options as Option[];
+  }
+  // Convert API format to builder format
+  return (options as FormFieldOption[]).map((opt) => createOption(opt.label, opt.value));
+};
+
+/**
+ * Convert Option[] back to FormFieldOption[]
+ */
+const convertFromOptionBuilderFormat = (options: Option[]): FormFieldOption[] => {
+  return options.map((opt) => ({
+    label: opt.label,
+    value: opt.value,
+  }));
+};
 
 function FormsSection({ subadmins }: { subadmins: SubadminRecord[] }) {
   const { toast } = useToast();
@@ -1046,7 +1081,8 @@ function FormsSection({ subadmins }: { subadmins: SubadminRecord[] }) {
         (data.fields || []).map((field) => ({
           ...field,
           validation: field.validation || {},
-          options: field.options || undefined,
+          validation: field.validation || {},
+          options: field.options ? convertToOptionBuilderFormat(field.options) : undefined,
           clientId: uniqueId(),
         })),
       );
@@ -1106,7 +1142,7 @@ function FormsSection({ subadmins }: { subadmins: SubadminRecord[] }) {
         clientId: uniqueId(),
         name: `${field.name}_copy`,
         label: `${field.label} (copy)`,
-        options: field.options ? field.options.map((option) => ({ ...option })) : field.options,
+        options: field.options ? field.options.map((option) => ({ ...option, id: uniqueId() })) : field.options,
         validation: field.validation ? { ...field.validation } : field.validation,
       };
       const next = [...prev];
@@ -1223,6 +1259,61 @@ function FormsSection({ subadmins }: { subadmins: SubadminRecord[] }) {
         variant: 'destructive',
         title: 'Unable to export submissions',
         description: error?.response?.data?.message || 'Please try again later.',
+      });
+    }
+  };
+
+  const handleExportPDF = async (form: FormSummary) => {
+    try {
+      toast({ title: 'Generating PDF...' });
+
+      const [detailsRes, submissionsRes] = await Promise.all([
+        formsApi.getById(form.id),
+        formsApi.submissions(form.id, { limit: 1000 })
+      ]);
+
+      const formDetails = detailsRes.data;
+      const submissions = (submissionsRes.data as any).data || (Array.isArray(submissionsRes.data) ? submissionsRes.data : []);
+
+      const doc = new jsPDF();
+
+      doc.setFontSize(16);
+      doc.text(formDetails.title, 14, 15);
+
+      doc.setFontSize(10);
+      doc.text(`Generated: ${new Date().toLocaleDateString()}`, 14, 22);
+      doc.text(`Total Records: ${submissions.length}`, 14, 27);
+
+      const headers = formDetails.fields.map(f => f.label);
+      const rows = submissions.map((s: any) =>
+        formDetails.fields.map(f => {
+          const val = s.data?.[f.name];
+          if (Array.isArray(val)) return val.join(', ');
+          if (typeof val === 'boolean') return val ? 'Yes' : 'No';
+          if (val === null || val === undefined) return '';
+          if (typeof val === 'object') return JSON.stringify(val);
+          return String(val);
+        })
+      );
+
+      autoTable(doc, {
+        head: [headers],
+        body: rows,
+        startY: 35,
+        styles: { fontSize: 8, cellPadding: 2 },
+        headStyles: { fillColor: [217, 119, 6] },
+        alternateRowStyles: { fillColor: [255, 251, 235] },
+      });
+
+      doc.save(`${formDetails.title.replace(/\s+/g, '_')}_export.pdf`);
+      toast({ title: 'PDF exported successfully' });
+
+    } catch (error: any) {
+      console.error('PDF Export Error:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Unable to export PDF',
+        description: error?.message || 'Could not generate report.',
       });
     }
   };
@@ -1387,10 +1478,22 @@ function FormsSection({ subadmins }: { subadmins: SubadminRecord[] }) {
                       <Button variant="outline" size="sm" onClick={() => openAssignmentDialog(form)}>
                         Assign
                       </Button>
-                      <Button variant="outline" size="sm" onClick={() => handleExportSubmissions(form)}>
-                        <FileDown className="mr-1 h-4 w-4" />
-                        CSV
-                      </Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="outline" size="sm">
+                            <FileDown className="mr-1 h-4 w-4" />
+                            Export
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem onClick={() => handleExportSubmissions(form)}>
+                            Export as CSV
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => handleExportPDF(form)}>
+                            Export as PDF
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </div>
                   </div>
                 ))}
@@ -1512,237 +1615,250 @@ function FormsSection({ subadmins }: { subadmins: SubadminRecord[] }) {
               </div>
             )}
           </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="grid gap-6 xl:grid-cols-[220px,1fr,300px]">
-              <div>
-                <p className="mb-3 text-sm font-semibold text-amber-900">Field library</p>
-                <div className="space-y-2">
-                  {FIELD_LIBRARY.map((item) => (
-                    <button
-                      key={item.type}
-                      type="button"
-                      className="w-full rounded-lg border border-amber-100 bg-white px-3 py-2 text-left text-sm transition hover:border-amber-400"
-                      onClick={() => handleAddField(item.type)}
+          <CardContent className="space-y-6 overflow-hidden">
+            <ResizableContainer
+              leftDefaultWidth={220}
+              leftMinWidth={180}
+              leftMaxWidth={350}
+              rightDefaultWidth={300}
+              rightMinWidth={250}
+              rightMaxWidth={450}
+              leftPanel={
+                <div className="h-full">
+                  <p className="mb-3 text-sm font-semibold text-amber-900">Field library</p>
+                  <div className="space-y-2 max-h-[500px] overflow-y-auto pr-2">
+                    {FIELD_LIBRARY.map((item) => (
+                      <button
+                        key={item.type}
+                        type="button"
+                        className="w-full rounded-lg border border-amber-100 bg-white px-3 py-2 text-left text-sm transition hover:border-amber-400"
+                        onClick={() => handleAddField(item.type)}
+                        draggable
+                        onDragStart={(event) => handlePaletteDragStart(event, item.type)}
+                      >
+                        <div className="flex items-center gap-3">
+                          <item.icon className="h-4 w-4 text-amber-600" />
+                          <div>
+                            <p className="font-medium text-foreground">{item.label}</p>
+                            <p className="text-xs text-foreground/60">{item.description}</p>
+                          </div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              }
+              centerPanel={
+                <div
+                  className={cn(
+                    'min-h-[360px] space-y-3 rounded-xl border border-dashed border-amber-200 bg-white p-4',
+                    draggingFieldId && 'border-amber-400',
+                  )}
+                  onDragOver={(event) => event.preventDefault()}
+                  onDrop={handleCanvasDrop}
+                >
+                  {builderFields.length === 0 && (
+                    <div className="flex h-full items-center justify-center text-sm text-foreground/60">
+                      Drag fields here or tap any field to add it to the canvas.
+                    </div>
+                  )}
+                  {builderFields.map((field, index) => (
+                    <div
+                      key={field.clientId}
                       draggable
-                      onDragStart={(event) => handlePaletteDragStart(event, item.type)}
+                      onDragStart={(event) => handleFieldDragStart(event, field.clientId)}
+                      onDragOver={(event) => handleFieldDragOver(event, field.clientId)}
+                      onDragEnd={() => setDraggingFieldId(null)}
+                      onClick={() => setSelectedFieldId(field.clientId)}
+                      className={cn(
+                        'flex items-center justify-between rounded-lg border px-3 py-2 text-sm shadow-sm transition hover:border-amber-400',
+                        selectedFieldId === field.clientId
+                          ? 'border-amber-500 bg-amber-50 cursor-grabbing'
+                          : 'border-amber-100 bg-white cursor-grab',
+                      )}
                     >
                       <div className="flex items-center gap-3">
-                        <item.icon className="h-4 w-4 text-amber-600" />
+                        <GripVertical className="h-4 w-4 text-amber-400" />
                         <div>
-                          <p className="font-medium text-foreground">{item.label}</p>
-                          <p className="text-xs text-foreground/60">{item.description}</p>
+                          <p className="font-semibold text-foreground">{field.label}</p>
+                          <p className="text-xs text-foreground/60">
+                            {index + 1}. {fieldTypeLabels[field.type]} • {field.required ? 'Required' : 'Optional'}
+                          </p>
                         </div>
                       </div>
-                    </button>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            handleDuplicateField(field.clientId);
+                          }}
+                        >
+                          <Copy className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            handleDeleteField(field.clientId);
+                          }}
+                        >
+                          <Trash2 className="h-4 w-4 text-red-500" />
+                        </Button>
+                      </div>
+                    </div>
                   ))}
                 </div>
-              </div>
-
-              <div
-                className={cn(
-                  'min-h-[360px] space-y-3 rounded-xl border border-dashed border-amber-200 bg-white p-4',
-                  draggingFieldId && 'border-amber-400',
-                )}
-                onDragOver={(event) => event.preventDefault()}
-                onDrop={handleCanvasDrop}
-              >
-                {builderFields.length === 0 && (
-                  <div className="flex h-full items-center justify-center text-sm text-foreground/60">
-                    Drag fields here or tap any field to add it to the canvas.
-                  </div>
-                )}
-                {builderFields.map((field, index) => (
-                  <div
-                    key={field.clientId}
-                    draggable
-                    onDragStart={(event) => handleFieldDragStart(event, field.clientId)}
-                    onDragOver={(event) => handleFieldDragOver(event, field.clientId)}
-                    onDragEnd={() => setDraggingFieldId(null)}
-                    onClick={() => setSelectedFieldId(field.clientId)}
-                    className={cn(
-                      'flex items-center justify-between rounded-lg border px-3 py-2 text-sm shadow-sm transition hover:border-amber-400',
-                      selectedFieldId === field.clientId
-                        ? 'border-amber-500 bg-amber-50 cursor-grabbing'
-                        : 'border-amber-100 bg-white cursor-grab',
-                    )}
-                  >
-                    <div className="flex items-center gap-3">
-                      <GripVertical className="h-4 w-4 text-amber-400" />
-                      <div>
-                        <p className="font-semibold text-foreground">{field.label}</p>
-                        <p className="text-xs text-foreground/60">
-                          {index + 1}. {fieldTypeLabels[field.type]} • {field.required ? 'Required' : 'Optional'}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          handleDuplicateField(field.clientId);
-                        }}
-                      >
-                        <Copy className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          handleDeleteField(field.clientId);
-                        }}
-                      >
-                        <Trash2 className="h-4 w-4 text-red-500" />
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="rounded-xl border border-amber-100 bg-white p-4">
-                <p className="mb-3 text-sm font-semibold text-amber-900">Field settings</p>
-                {!selectedField ? (
-                  <p className="text-sm text-foreground/60">Select a field to edit its configuration.</p>
-                ) : (
-                  <div className="space-y-3">
-                    <div className="space-y-1.5">
-                      <Label htmlFor="field-label">Label</Label>
-                      <Input
-                        id="field-label"
-                        value={selectedField.label}
-                        onChange={(e) => handleFieldChange(selectedField.clientId, { label: e.target.value })}
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="field-name">Data key</Label>
-                      <Input
-                        id="field-name"
-                        value={selectedField.name}
-                        onChange={(e) => handleFieldChange(selectedField.clientId, { name: e.target.value })}
-                      />
-                    </div>
-                    {!['CHECKBOX', 'RADIO', 'REPEATABLE_SECTION', 'GPS', 'FILE_UPLOAD', 'IMAGE', 'SIGNATURE'].includes(
-                      selectedField.type,
-                    ) && (
+              }
+              rightPanel={
+                <div className="h-full rounded-xl border border-amber-100 bg-white p-4 overflow-y-auto max-h-[600px]">
+                  <p className="mb-3 text-sm font-semibold text-amber-900">Field settings</p>
+                  {!selectedField ? (
+                    <p className="text-sm text-foreground/60">Select a field to edit its configuration.</p>
+                  ) : (
+                    <div className="space-y-3">
                       <div className="space-y-1.5">
-                        <Label htmlFor="field-placeholder">Placeholder</Label>
+                        <Label htmlFor="field-label">Label</Label>
                         <Input
-                          id="field-placeholder"
-                          value={selectedField.placeholder || ''}
-                          onChange={(e) => handleFieldChange(selectedField.clientId, { placeholder: e.target.value })}
+                          id="field-label"
+                          value={selectedField.label}
+                          onChange={(e) => handleFieldChange(selectedField.clientId, { label: e.target.value })}
                         />
                       </div>
-                    )}
-                    <div className="flex items-center gap-2">
-                      <Switch
-                        id="field-required"
-                        checked={selectedField.required}
-                        onCheckedChange={(checked) =>
-                          handleFieldChange(selectedField.clientId, { required: checked === true })
-                        }
-                      />
-                      <Label htmlFor="field-required">Required field</Label>
-                    </div>
-                    {requiresOptions(selectedField.type) && (
                       <div className="space-y-1.5">
-                        <Label>Options (one per line, optional value after |)</Label>
-                        <Textarea
-                          rows={4}
-                          value={optionsToText(selectedField.options)}
-                          onChange={(e) =>
-                            handleFieldChange(selectedField.clientId, { options: parseOptionsFromText(e.target.value) })
+                        <Label htmlFor="field-name">Data key</Label>
+                        <Input
+                          id="field-name"
+                          value={selectedField.name}
+                          onChange={(e) => handleFieldChange(selectedField.clientId, { name: e.target.value })}
+                        />
+                      </div>
+                      {!['CHECKBOX', 'RADIO', 'REPEATABLE_SECTION', 'GPS', 'FILE_UPLOAD', 'IMAGE', 'SIGNATURE'].includes(
+                        selectedField.type,
+                      ) && (
+                          <div className="space-y-1.5">
+                            <Label htmlFor="field-placeholder">Placeholder</Label>
+                            <Input
+                              id="field-placeholder"
+                              value={selectedField.placeholder || ''}
+                              onChange={(e) => handleFieldChange(selectedField.clientId, { placeholder: e.target.value })}
+                            />
+                          </div>
+                        )}
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          id="field-required"
+                          checked={selectedField.required}
+                          onCheckedChange={(checked) =>
+                            handleFieldChange(selectedField.clientId, { required: checked === true })
                           }
                         />
+                        <Label htmlFor="field-required">Required field</Label>
                       </div>
-                    )}
-                    {selectedField.type === 'NUMBER' && (
-                      <div className="grid grid-cols-2 gap-2">
+                      {requiresOptions(selectedField.type) && (
                         <div className="space-y-1.5">
-                          <Label htmlFor="field-min">Min</Label>
+                          <OptionBuilder
+                            fieldType={selectedField.type as 'SELECT' | 'RADIO' | 'CHECKBOX'}
+                            options={convertToOptionBuilderFormat(selectedField.options || [])}
+                            onChange={(newOptions) => {
+                              handleFieldChange(selectedField.clientId, {
+                                options: newOptions,
+                              });
+                            }}
+                            minOptions={1}
+                            maxOptions={50}
+                          />
+                        </div>
+                      )}
+                      {selectedField.type === 'NUMBER' && (
+                        <div className="grid grid-cols-2 gap-2">
+                          <div className="space-y-1.5">
+                            <Label htmlFor="field-min">Min</Label>
+                            <Input
+                              id="field-min"
+                              type="number"
+                              value={(selectedField.validation as any)?.min ?? ''}
+                              onChange={(e) =>
+                                handleFieldValidationChange(
+                                  selectedField.clientId,
+                                  'min',
+                                  e.target.value ? Number(e.target.value) : undefined,
+                                )
+                              }
+                            />
+                          </div>
+                          <div className="space-y-1.5">
+                            <Label htmlFor="field-max">Max</Label>
+                            <Input
+                              id="field-max"
+                              type="number"
+                              value={(selectedField.validation as any)?.max ?? ''}
+                              onChange={(e) =>
+                                handleFieldValidationChange(
+                                  selectedField.clientId,
+                                  'max',
+                                  e.target.value ? Number(e.target.value) : undefined,
+                                )
+                              }
+                            />
+                          </div>
+                        </div>
+                      )}
+                      {['TEXT', 'TEXTAREA'].includes(selectedField.type) && (
+                        <div className="grid grid-cols-2 gap-2">
+                          <div className="space-y-1.5">
+                            <Label htmlFor="field-minlen">Min length</Label>
+                            <Input
+                              id="field-minlen"
+                              type="number"
+                              value={(selectedField.validation as any)?.minLength ?? ''}
+                              onChange={(e) =>
+                                handleFieldValidationChange(
+                                  selectedField.clientId,
+                                  'minLength',
+                                  e.target.value ? Number(e.target.value) : undefined,
+                                )
+                              }
+                            />
+                          </div>
+                          <div className="space-y-1.5">
+                            <Label htmlFor="field-maxlen">Max length</Label>
+                            <Input
+                              id="field-maxlen"
+                              type="number"
+                              value={(selectedField.validation as any)?.maxLength ?? ''}
+                              onChange={(e) =>
+                                handleFieldValidationChange(
+                                  selectedField.clientId,
+                                  'maxLength',
+                                  e.target.value ? Number(e.target.value) : undefined,
+                                )
+                              }
+                            />
+                          </div>
+                        </div>
+                      )}
+                      {selectedField.type === 'REPEATABLE_SECTION' && (
+                        <div className="space-y-1.5">
+                          <Label htmlFor="repeat-label">Repeat label</Label>
                           <Input
-                            id="field-min"
-                            type="number"
-                            value={(selectedField.validation as any)?.min ?? ''}
+                            id="repeat-label"
+                            value={(selectedField.metadata as any)?.repeatLabel || ''}
                             onChange={(e) =>
-                              handleFieldValidationChange(
-                                selectedField.clientId,
-                                'min',
-                                e.target.value ? Number(e.target.value) : undefined,
-                              )
+                              handleFieldChange(selectedField.clientId, {
+                                metadata: { ...(selectedField.metadata || {}), repeatLabel: e.target.value },
+                              })
                             }
                           />
                         </div>
-                        <div className="space-y-1.5">
-                          <Label htmlFor="field-max">Max</Label>
-                          <Input
-                            id="field-max"
-                            type="number"
-                            value={(selectedField.validation as any)?.max ?? ''}
-                            onChange={(e) =>
-                              handleFieldValidationChange(
-                                selectedField.clientId,
-                                'max',
-                                e.target.value ? Number(e.target.value) : undefined,
-                              )
-                            }
-                          />
-                        </div>
-                      </div>
-                    )}
-                    {['TEXT', 'TEXTAREA'].includes(selectedField.type) && (
-                      <div className="grid grid-cols-2 gap-2">
-                        <div className="space-y-1.5">
-                          <Label htmlFor="field-minlen">Min length</Label>
-                          <Input
-                            id="field-minlen"
-                            type="number"
-                            value={(selectedField.validation as any)?.minLength ?? ''}
-                            onChange={(e) =>
-                              handleFieldValidationChange(
-                                selectedField.clientId,
-                                'minLength',
-                                e.target.value ? Number(e.target.value) : undefined,
-                              )
-                            }
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <Label htmlFor="field-maxlen">Max length</Label>
-                          <Input
-                            id="field-maxlen"
-                            type="number"
-                            value={(selectedField.validation as any)?.maxLength ?? ''}
-                            onChange={(e) =>
-                              handleFieldValidationChange(
-                                selectedField.clientId,
-                                'maxLength',
-                                e.target.value ? Number(e.target.value) : undefined,
-                              )
-                            }
-                          />
-                        </div>
-                      </div>
-                    )}
-                    {selectedField.type === 'REPEATABLE_SECTION' && (
-                      <div className="space-y-1.5">
-                        <Label htmlFor="repeat-label">Repeat label</Label>
-                        <Input
-                          id="repeat-label"
-                          value={(selectedField.metadata as any)?.repeatLabel || ''}
-                          onChange={(e) =>
-                            handleFieldChange(selectedField.clientId, {
-                              metadata: { ...(selectedField.metadata || {}), repeatLabel: e.target.value },
-                            })
-                          }
-                        />
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              }
+            />
           </CardContent>
           <Separator />
           <div className="space-y-4 p-6">
@@ -1758,11 +1874,11 @@ function FormsSection({ subadmins }: { subadmins: SubadminRecord[] }) {
                   {assignmentsForSelected.map((assignment) => (
                     <Badge key={assignment.id} variant="outline" className="bg-white/50">
                       {(assignment.user?.firstName || assignment.user?.lastName) &&
-                      (assignment.user?.firstName || assignment.user?.lastName)
+                        (assignment.user?.firstName || assignment.user?.lastName)
                         ? `${assignment.user?.firstName ?? ''} ${assignment.user?.lastName ?? ''}`.trim()
                         : assignment.user?.email ||
-                          assignment.mosque?.name ||
-                          (assignment.regionId ? `Region ${assignment.regionId}` : 'Assignment')}
+                        assignment.mosque?.name ||
+                        (assignment.regionId ? `Region ${assignment.regionId}` : 'Assignment')}
                       {assignment.dueDate ? ` · due ${new Date(assignment.dueDate).toLocaleDateString()}` : ''}
                     </Badge>
                   ))}
@@ -1847,7 +1963,7 @@ function FormsSection({ subadmins }: { subadmins: SubadminRecord[] }) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </section>
+    </section >
   );
 }
 

@@ -23,6 +23,20 @@
     "subscribeDescription": "ስለ አዲስ ይዘት እና ክስተቶች ዝማኔዎችን ያግኙ።",
     "followUs": "ይከተሉን",
     "copyright": "ባራካ ሀብ። ሁሉም መብቶች የተጠበቁ ናቸው።",
+    "quickLinks": "ፈጣን አገናኞች",
+    "contact": "እኛን ያግኙን",
+    "contactEmail": "info@barakahub.org",
+    "contactPhone": "+251 11 123 4567",
+    "contactAddress": "አዲስ አበባ፣ ኢትዮጵያ",
+    "madeWith": "በ",
+    "forCommunity": "ለማህበረሰባችን ተሰራ",
+    "links": {
+      "education": "ትምህርት",
+      "community": "ማህበረሰብ",
+      "askImam": "ኢማሙን ጠይቅ",
+      "archive": "ማህደር",
+      "multimedia": "ማሊቲሚዲያ"
+    },
     "admin": {
       "title": "አስተዳዳሪ",
       "link": "ወደ ዳሽቦርድ ይሂዱ"

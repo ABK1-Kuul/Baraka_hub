@@ -23,6 +23,20 @@
     "subscribeDescription": "Qabiyyee fi taateewwan haaraa irratti odeeffannoo argadhaa.",
     "followUs": "Nu Hordofaa",
     "copyright": "Baraka Hub. Mirgi hundi seeraan eegamaadha.",
+    "quickLinks": "Ilinkii Dafan",
+    "contact": "Nu Qunnamsiisaa",
+    "contactEmail": "info@barakahub.org",
+    "contactPhone": "+251 11 123 4567",
+    "contactAddress": "Finfinne, Itoophiyaa",
+    "madeWith": "Waan",
+    "forCommunity": "Hawaasa keenyaaf",
+    "links": {
+      "education": "Barnoota",
+      "community": "Hawaasa",
+      "askImam": "Imaama Gaafadhu",
+      "archive": "Kuusaa",
+      "multimedia": "Meediyaa Hedduu"
+    },
     "admin": {
       "title": "Geggeessaa",
       "link": "Gara Daashbordii Deemi"

@@ -1,8 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
-/.pnp
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -11,35 +11,48 @@
 !.yarn/versions
 
 # testing
-/coverage
+coverage/
+*.log
 
 # next.js
-/.next/
-/out/
+.next/
+out/
+dist/
+next-env.d.ts
+**/next-env.d.ts
 
 # production
-/build
+build/
+*.tsbuildinfo
 
 # misc
 .DS_Store
 *.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+.env
+.env*.local
+.env.production
 
 # vercel
 .vercel
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# turbo
+.turbo/
 
-.genkit/*
-.env*
+# prisma
+prisma/migrations/
 
-# firebase
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+
+# Firebase
 firebase-debug.log
 firestore-debug.log
+
+# Genkit
+.genkit/

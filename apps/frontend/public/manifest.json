@@ -1,0 +1,30 @@
+{
+  "name": "Baraka Hub",
+  "short_name": "Baraka Hub",
+  "description": "Digital Islamic community hub for Ethiopian youth",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5DC",
+  "theme_color": "#D4AF37",
+  "orientation": "portrait-primary",
+  "icons": [],
+  "categories": ["education", "social", "lifestyle"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Forms",
+      "short_name": "Forms",
+      "description": "View assigned forms",
+      "url": "/forms",
+      "icons": []
+    },
+    {
+      "name": "Community",
+      "short_name": "Community",
+      "description": "Community board",
+      "url": "/community",
+      "icons": []
+    }
+  ]
+}
+

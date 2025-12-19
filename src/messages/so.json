@@ -23,6 +23,20 @@
     "subscribeDescription": "Hel warbixinnada ku saabsan nuxurka cusub iyo dhacdooyinka.",
     "followUs": "Nagala soco",
     "copyright": "Baraka Hub. Xuquuqda oo dhan way dhowrsan tahay.",
+    "quickLinks": "Xiriiriyaha Degdegga ah",
+    "contact": "Nala soo xidhiidh",
+    "contactEmail": "info@barakahub.org",
+    "contactPhone": "+251 11 123 4567",
+    "contactAddress": "Addis Ababa, Itoobiya",
+    "madeWith": "Waxaa la sameeyey",
+    "forCommunity": "Bulshadeena",
+    "links": {
+      "education": "Waxbarashada",
+      "community": "Bulshada",
+      "askImam": "Weydii Imaamka",
+      "archive": "Kaydka",
+      "multimedia": "Warbaahinta"
+    },
     "admin": {
       "title": "Maamulka",
       "link": "Tag Dashboardka"

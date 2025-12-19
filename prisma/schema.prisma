@@ -1,0 +1,527 @@
+// Prisma Schema for Baraka Hub
+// Database: MySQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// CORE TABLES
+// ============================================
+
+model User {
+  id                String    @id @default(cuid())
+  email             String    @unique @db.VarChar(255)
+  emailVerified     Boolean   @default(false)
+  phone             String?   @unique @db.VarChar(20)
+  phoneVerified     Boolean   @default(false)
+  passwordHash      String    @db.VarChar(255)
+  firstName         String?   @db.VarChar(100)
+  lastName          String?   @db.VarChar(100)
+  avatar            String?   @db.VarChar(500)
+  isActive          Boolean   @default(true)
+  lastLoginAt       DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  role              Role      @relation(fields: [roleId], references: [id])
+  roleId            String
+  subscription      Subscription?
+  payments          Payment[]
+  refreshTokens     RefreshToken[]
+  formSubmissions   FormSubmission[]
+  posts             Post[]
+  comments          Comment[]
+  assignedMosques   MosqueAssignment[]
+  createdForms      Form[]    @relation("FormCreator")
+  auditLogs         AuditLog[]
+
+  // Indexes
+  @@index([email])
+  @@index([phone])
+  @@index([roleId])
+  @@index([createdAt])
+  @@map("users")
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        String   @unique @db.VarChar(50)
+  displayName String   @db.VarChar(100)
+  description String?  @db.Text
+  permissions Json     // Array of permission strings
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  users       User[]
+
+  @@map("roles")
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  token     String   @unique @db.VarChar(500)
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  // Relations
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@map("refresh_tokens")
+}
+
+// ============================================
+// SUBSCRIPTIONS & PAYMENTS
+// ============================================
+
+enum SubscriptionTier {
+  FREE
+  STANDARD
+  PREMIUM
+  LIFETIME
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+  PENDING
+}
+
+model Subscription {
+  id              String             @id @default(cuid())
+  userId          String             @unique
+  tier            SubscriptionTier   @default(FREE)
+  status          SubscriptionStatus @default(PENDING)
+  startDate       DateTime           @default(now())
+  endDate         DateTime?
+  autoRenew       Boolean            @default(false)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  // Relations
+  user            User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payments        Payment[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([tier])
+  @@map("subscriptions")
+}
+
+enum PaymentProvider {
+  TELEBIRR
+  CBE_CAPPA
+  STRIPE
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+model Payment {
+  id                String          @id @default(cuid())
+  userId            String
+  subscriptionId    String?
+  amount            Decimal         @db.Decimal(10, 2)
+  currency          String          @default("ETB") @db.VarChar(3)
+  provider          PaymentProvider
+  providerTxId     String?         @db.VarChar(255)
+  status            PaymentStatus   @default(PENDING)
+  metadata          Json?           // Provider-specific data
+  errorMessage      String?         @db.Text
+  completedAt       DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  // Relations
+  user              User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscription      Subscription?   @relation(fields: [subscriptionId], references: [id])
+
+  @@index([userId])
+  @@index([subscriptionId])
+  @@index([provider])
+  @@index([status])
+  @@index([providerTxId])
+  @@map("payments")
+}
+
+// ============================================
+// REGIONAL HIERARCHY
+// ============================================
+
+model Region {
+  id          String   @id @default(cuid())
+  type        String   @db.VarChar(20) // city, subcity, zone, wereda
+  name        String   @db.VarChar(255)
+  code        String?  @db.VarChar(50)
+  parentId    String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Self-relation for hierarchy
+  parent      Region?  @relation("RegionHierarchy", fields: [parentId], references: [id])
+  children    Region[] @relation("RegionHierarchy")
+  mosques     Mosque[]
+
+  @@index([type])
+  @@index([parentId])
+  @@map("regions")
+}
+
+model Mosque {
+  id          String   @id @default(cuid())
+  name        String   @db.VarChar(255)
+  address     String?  @db.Text
+  regionId    String?
+  latitude    Decimal? @db.Decimal(10, 8)
+  longitude   Decimal? @db.Decimal(11, 8)
+  phone       String?  @db.VarChar(20)
+  email       String?  @db.VarChar(255)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  region      Region?  @relation(fields: [regionId], references: [id])
+  assignments MosqueAssignment[]
+  formAssignments FormAssignment[]
+
+  @@index([regionId])
+  @@map("mosques")
+}
+
+model MosqueAssignment {
+  id          String   @id @default(cuid())
+  userId      String
+  mosqueId    String
+  canCollectData Boolean @default(false)
+  notes       String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mosque      Mosque   @relation(fields: [mosqueId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, mosqueId])
+  @@index([userId])
+  @@index([mosqueId])
+  @@map("mosque_assignments")
+}
+
+// ============================================
+// FORM BUILDER SYSTEM
+// ============================================
+
+model Form {
+  id          String   @id @default(cuid())
+  title       String   @db.VarChar(255)
+  description String?  @db.Text
+  version     Int      @default(1)
+  isActive    Boolean  @default(true)
+  isTemplate  Boolean  @default(false)
+  metadata    Json?    // Conditional logic, validation rules
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  creator     User     @relation("FormCreator", fields: [createdById], references: [id])
+  fields      FormField[]
+  assignments FormAssignment[]
+  submissions FormSubmission[]
+
+  @@index([createdById])
+  @@index([isActive])
+  @@index([isTemplate])
+  @@map("forms")
+}
+
+enum FieldType {
+  TEXT
+  TEXTAREA
+  NUMBER
+  SELECT
+  RADIO
+  CHECKBOX
+  FILE_UPLOAD
+  IMAGE
+  SIGNATURE
+  DATE
+  GPS
+  REPEATABLE_SECTION
+}
+
+model FormField {
+  id          String    @id @default(cuid())
+  formId      String
+  type        FieldType
+  label       String    @db.VarChar(255)
+  name        String    @db.VarChar(100) // Field identifier
+  placeholder String?   @db.VarChar(255)
+  required    Boolean   @default(false)
+  order       Int       @default(0)
+  validation  Json?     // Validation rules
+  options     Json?     // For select, radio, checkbox
+  conditionalLogic Json? // Show/hide based on other fields
+  metadata    Json?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  form        Form      @relation(fields: [formId], references: [id], onDelete: Cascade)
+
+  @@index([formId])
+  @@index([order])
+  @@map("form_fields")
+}
+
+model FormAssignment {
+  id          String   @id @default(cuid())
+  formId      String
+  userId      String?  // If assigned to specific user
+  mosqueId    String?  // If assigned to mosque
+  regionId    String?  // If assigned to region
+  dueDate     DateTime?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  form        Form     @relation(fields: [formId], references: [id], onDelete: Cascade)
+  mosque      Mosque?  @relation(fields: [mosqueId], references: [id])
+  submissions FormSubmission[]
+
+  @@index([formId])
+  @@index([userId])
+  @@index([mosqueId])
+  @@index([regionId])
+  @@index([isActive])
+  @@map("form_assignments")
+}
+
+model FormSubmission {
+  id              String   @id @default(cuid())
+  formId          String
+  assignmentId    String?
+  userId          String
+  data            Json     // Field responses
+  status          String   @default("draft") @db.VarChar(50) // draft, submitted, reviewed
+  isOffline       Boolean  @default(false)
+  syncedAt        DateTime?
+  metadata        Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  form            Form     @relation(fields: [formId], references: [id], onDelete: Cascade)
+  assignment      FormAssignment? @relation(fields: [assignmentId], references: [id])
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attachments     FormAttachment[]
+
+  @@index([formId])
+  @@index([userId])
+  @@index([assignmentId])
+  @@index([status])
+  @@index([isOffline])
+  @@index([createdAt])
+  @@map("form_submissions")
+}
+
+model FormAttachment {
+  id            String   @id @default(cuid())
+  submissionId  String
+  fieldName     String   @db.VarChar(100)
+  fileName      String   @db.VarChar(255)
+  fileType      String   @db.VarChar(50)
+  fileSize      Int      // in bytes
+  storageKey    String   @db.VarChar(500) // S3 key
+  url           String   @db.VarChar(500)
+  createdAt     DateTime @default(now())
+
+  // Relations
+  submission    FormSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId])
+  @@index([fieldName])
+  @@map("form_attachments")
+}
+
+// ============================================
+// COMMUNITY BOARD
+// ============================================
+
+model Post {
+  id          String   @id @default(cuid())
+  title       String   @db.VarChar(255)
+  content     String   @db.Text
+  authorId    String
+  isPublished Boolean  @default(false)
+  isPinned    Boolean  @default(false)
+  viewCount   Int      @default(0)
+  likeCount   Int      @default(0)
+  reportCount Int      @default(0)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  author      User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments    Comment[]
+  reports     PostReport[]
+
+  @@index([authorId])
+  @@index([isPublished])
+  @@index([isPinned])
+  @@index([createdAt])
+  @@map("posts")
+}
+
+model Comment {
+  id          String   @id @default(cuid())
+  postId      String
+  authorId    String
+  content     String   @db.Text
+  parentId    String?  // For nested comments
+  likeCount   Int      @default(0)
+  reportCount Int      @default(0)
+  isDeleted   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  post        Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author      User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent      Comment? @relation("CommentThread", fields: [parentId], references: [id])
+  replies     Comment[] @relation("CommentThread")
+  reports     CommentReport[]
+
+  @@index([postId])
+  @@index([authorId])
+  @@index([parentId])
+  @@index([createdAt])
+  @@map("comments")
+}
+
+model PostReport {
+  id          String   @id @default(cuid())
+  postId      String
+  reportedBy  String   @db.VarChar(255) // User ID or IP
+  reason      String   @db.VarChar(100)
+  description String?  @db.Text
+  status      String   @default("pending") @db.VarChar(50)
+  reviewedBy  String?  @db.VarChar(255)
+  reviewedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  // Relations
+  post        Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+  @@index([status])
+  @@map("post_reports")
+}
+
+model CommentReport {
+  id          String   @id @default(cuid())
+  commentId   String
+  reportedBy  String   @db.VarChar(255)
+  reason      String   @db.VarChar(100)
+  description String?  @db.Text
+  status      String   @default("pending") @db.VarChar(50)
+  reviewedBy  String?  @db.VarChar(255)
+  reviewedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  // Relations
+  comment     Comment  @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@index([commentId])
+  @@index([status])
+  @@map("comment_reports")
+}
+
+// ============================================
+// EVENTS & NEWS
+// ============================================
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String   @db.VarChar(255)
+  description String?  @db.Text
+  startDate   DateTime
+  endDate     DateTime?
+  location    String?  @db.VarChar(255)
+  latitude    Decimal? @db.Decimal(10, 8)
+  longitude   Decimal? @db.Decimal(11, 8)
+  imageUrl    String?  @db.VarChar(500)
+  isPublished Boolean  @default(false)
+  viewCount   Int      @default(0)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([startDate])
+  @@index([isPublished])
+  @@map("events")
+}
+
+model News {
+  id          String   @id @default(cuid())
+  title       String   @db.VarChar(255)
+  content     String   @db.Text
+  excerpt     String?  @db.VarChar(500)
+  imageUrl    String?  @db.VarChar(500)
+  author      String?  @db.VarChar(255)
+  isPublished Boolean  @default(false)
+  viewCount   Int      @default(0)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished])
+  @@index([createdAt])
+  @@map("news")
+}
+
+// ============================================
+// AUDIT & LOGGING
+// ============================================
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  action      String   @db.VarChar(100)
+  entityType  String   @db.VarChar(50)
+  entityId    String?  @db.VarChar(255)
+  changes     Json?
+  ipAddress   String?  @db.VarChar(45)
+  userAgent   String?  @db.Text
+  createdAt   DateTime @default(now())
+
+  // Relations
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+  @@index([entityType])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+

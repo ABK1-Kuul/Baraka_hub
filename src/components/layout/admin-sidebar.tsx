@@ -11,7 +11,7 @@ import {
     SidebarFooter,
 } from "@/components/ui/sidebar"
 import { Link, usePathname } from '@/navigation';
-import { Home, Archive, BookOpen, Calendar, Clapperboard, MessageSquareQuote } from "lucide-react";
+import { Home, BookOpen, Calendar, MessageSquareQuote } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 export default function AdminSidebar() {
@@ -20,10 +20,8 @@ export default function AdminSidebar() {
 
     const navItems = [
         { href: '/admin', label: t('dashboard'), icon: <Home /> },
-        { href: '/admin/archive', label: t('archive'), icon: <Archive /> },
         { href: '/admin/education', label: t('education'), icon: <BookOpen /> },
         { href: '/admin/community', label: t('community'), icon: <Calendar /> },
-        { href: '/admin/multimedia', label: t('multimedia'), icon: <Clapperboard /> },
         { href: '/admin/inquiries', label: t('inquiries'), icon: <MessageSquareQuote /> },
     ];
 

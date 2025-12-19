@@ -23,6 +23,20 @@
     "subscribeDescription": "Get updates on new content and events.",
     "followUs": "Follow Us",
     "copyright": "Baraka Hub. All Rights Reserved.",
+    "quickLinks": "Quick Links",
+    "contact": "Contact Us",
+    "contactEmail": "info@barakahub.org",
+    "contactPhone": "+251 11 123 4567",
+    "contactAddress": "Addis Ababa, Ethiopia",
+    "madeWith": "Made with",
+    "forCommunity": "for our community",
+    "links": {
+      "education": "Education",
+      "community": "Community",
+      "askImam": "Ask the Imam",
+      "archive": "Archive",
+      "multimedia": "Multimedia"
+    },
     "admin": {
       "title": "Admin",
       "link": "Go to Dashboard"

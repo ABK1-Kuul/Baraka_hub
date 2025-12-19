@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 56% 90%;
+    /* #F5F5DC */
+    --foreground: 27 31% 18%;
+    /* #3D2B1F */
+    --card: 60 56% 90%;
+    --card-foreground: 27 31% 18%;
+    --popover: 60 56% 90%;
+    --popover-foreground: 27 31% 18%;
+    --primary: 45 68% 52%;
+    /* #D4AF37 */
+    --primary-foreground: 27 31% 18%;
+    --secondary: 60 20% 94%;
+    --secondary-foreground: 27 31% 18%;
+    --muted: 60 20% 94%;
+    --muted-foreground: 27 31% 38%;
+    --accent: 25 71% 31%;
+    /* #8B4513 */
+    --accent-foreground: 60 56% 95%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 60 20% 84%;
+    --input: 60 20% 86%;
+    --ring: 45 68% 52%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 25 20% 10%;
+    --foreground: 60 56% 90%;
+    --card: 25 20% 10%;
+    --card-foreground: 60 56% 90%;
+    --popover: 25 20% 10%;
+    --popover-foreground: 60 56% 90%;
+    --primary: 45 68% 52%;
+    --primary-foreground: 27 31% 18%;
+    --secondary: 25 20% 15%;
+    --secondary-foreground: 60 56% 90%;
+    --muted: 25 20% 15%;
+    --muted-foreground: 60 20% 70%;
+    --accent: 25 71% 41%;
+    --accent-foreground: 60 56% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 25 20% 20%;
+    --input: 25 20% 20%;
+    --ring: 45 68% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Islamic-themed styles */
+.islamic-pattern {
+  background-image: repeating-linear-gradient(45deg,
+      transparent,
+      transparent 10px,
+      rgba(212, 175, 55, 0.1) 10px,
+      rgba(212, 175, 55, 0.1) 20px);
+}
+
+/* RTL support */
+[dir='rtl'] {
+  direction: rtl;
+}
+
+[dir='ltr'] {
+  direction: ltr;
+}

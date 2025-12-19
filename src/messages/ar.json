@@ -23,6 +23,20 @@
     "subscribeDescription": "احصل على تحديثات حول المحتوى الجديد والأحداث.",
     "followUs": "تابعنا",
     "copyright": "بركة هب. جميع الحقوق محفوظة.",
+    "quickLinks": "روابط سريعة",
+    "contact": "اتصل بنا",
+    "contactEmail": "info@barakahub.org",
+    "contactPhone": "+251 11 123 4567",
+    "contactAddress": "أديس أبابا، إثيوبيا",
+    "madeWith": "صُنع بـ",
+    "forCommunity": "لمجتمعنا",
+    "links": {
+      "education": "التعليم",
+      "community": "المجتمع",
+      "askImam": "اسأل الإمام",
+      "archive": "الأرشيف",
+      "multimedia": "الوسائط المتعددة"
+    },
     "admin": {
       "title": "الإدارة",
       "link": "اذهب إلى لوحة التحكم"

@@ -13,6 +13,11 @@ export async function generateMetadata({params: {locale = 'en'}}: {params: {loca
     title: t('title'),
     description: t('description'),
     icons: [{ rel: 'icon', url: '/favicon.ico' }],
+    viewport: {
+      width: 'device-width',
+      initialScale: 1,
+    },
+    themeColor: '#D4AF37',
   };
 }
 

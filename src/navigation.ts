@@ -5,12 +5,15 @@ export const localePrefix = 'always';
 
 export const pathnames = {
   '/': '/',
-  '/archive': '/archive',
   '/education': '/education',
   '/community': '/community',
-  '/multimedia': '/multimedia',
   '/ask-imam': '/ask-imam',
+  '/profile': '/profile',
+  '/subscription': '/subscription',
+  '/login': '/login',
+  '/signup': '/signup',
   '/admin': '/admin',
+  '/admin/login': '/admin/login',
 } as const;
 
 export const {Link, redirect, usePathname, useRouter} =

@@ -91,11 +91,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
 
       if (response.ok) {
-        const subData = await response.json();
-        setSubscription({
-          tier: subData.tier,
-          status: subData.status,
-        });
+        const text = await response.text();
+        const subData = text ? JSON.parse(text) : null;
+        if (subData) {
+          setSubscription({
+            tier: subData.tier,
+            status: subData.status,
+          });
+        } else {
+          setSubscription(null);
+        }
       }
     } catch (error) {
       console.error('Failed to fetch subscription:', error);

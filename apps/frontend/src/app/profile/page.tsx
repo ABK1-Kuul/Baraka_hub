@@ -136,7 +136,8 @@ export default function ProfilePage() {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (subResponse.ok) {
-        const subData = await subResponse.json();
+        const text = await subResponse.text();
+        const subData = text ? JSON.parse(text) : null;
         setSubscription(subData);
       }
 
@@ -545,225 +546,225 @@ export default function ProfilePage() {
             </CardContent>
           </Card>
 
-        {payments.length > 0 && (
+          {payments.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Payment History</CardTitle>
+                <CardDescription>Your recent payments</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {payments.map((payment) => (
+                  <div key={payment.id} className="flex items-center justify-between p-3 border rounded-lg">
+                    <div>
+                      <p className="font-medium">ETB {payment.amount}</p>
+                      <p className="text-xs text-foreground/60">
+                        {payment.provider} &bull; {new Date(payment.createdAt).toLocaleDateString()}
+                      </p>
+                    </div>
+                    <Badge variant={payment.status === 'COMPLETED' ? 'default' : 'secondary'}>
+                      {payment.status}
+                    </Badge>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
+
+        <TabsContent value="events" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Payment History</CardTitle>
-              <CardDescription>Your recent payments</CardDescription>
+              <CardTitle>Upcoming Events</CardTitle>
+              <CardDescription>Events curated for you</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
-              {payments.map((payment) => (
-                <div key={payment.id} className="flex items-center justify-between p-3 border rounded-lg">
-                  <div>
-                    <p className="font-medium">ETB {payment.amount}</p>
-                    <p className="text-xs text-foreground/60">
-                      {payment.provider} &bull; {new Date(payment.createdAt).toLocaleDateString()}
-                    </p>
-                  </div>
-                  <Badge variant={payment.status === 'COMPLETED' ? 'default' : 'secondary'}>
-                    {payment.status}
-                  </Badge>
+            <CardContent>
+              {events.length > 0 ? (
+                <div className="space-y-4">
+                  {events.map((event) => (
+                    <div key={event.id} className="p-4 border rounded-lg">
+                      <h3 className="font-semibold text-lg">{event.title}</h3>
+                      <p className="text-sm text-foreground/70 mb-1">{event.description}</p>
+                      <p className="text-xs text-foreground/60">
+                        {new Date(event.startDate).toLocaleDateString()} &bull; {event.location || 'TBA'}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              ) : (
+                <div className="text-center py-8">
+                  <Calendar className="h-12 w-12 mx-auto mb-4 text-foreground/40" />
+                  <p className="text-foreground/60">No upcoming events yet.</p>
+                </div>
+              )}
             </CardContent>
           </Card>
-        )}
-      </TabsContent>
+        </TabsContent>
 
-      <TabsContent value="events" className="space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Upcoming Events</CardTitle>
-            <CardDescription>Events curated for you</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {events.length > 0 ? (
-              <div className="space-y-4">
-                {events.map((event) => (
-                  <div key={event.id} className="p-4 border rounded-lg">
-                    <h3 className="font-semibold text-lg">{event.title}</h3>
-                    <p className="text-sm text-foreground/70 mb-1">{event.description}</p>
-                    <p className="text-xs text-foreground/60">
-                      {new Date(event.startDate).toLocaleDateString()} &bull; {event.location || 'TBA'}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-8">
-                <Calendar className="h-12 w-12 mx-auto mb-4 text-foreground/40" />
-                <p className="text-foreground/60">No upcoming events yet.</p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </TabsContent>
+        <TabsContent value="posts" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>My Posts</CardTitle>
+              <CardDescription>Your contributions to the community</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {posts.length > 0 ? (
+                <div className="space-y-4">
+                  {posts.map((post) => (
+                    <div key={post.id} className="p-4 border rounded-lg">
+                      <h3 className="font-semibold text-lg">{post.title}</h3>
+                      <p className="text-sm text-foreground/70 mb-2 line-clamp-2">{post.content}</p>
+                      <div className="flex items-center gap-4 text-xs text-foreground/60">
+                        <span>{post.viewCount} views</span>
+                        <span>{post.likeCount} likes</span>
+                        <span>{new Date(post.createdAt).toLocaleDateString()}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  <FileText className="h-12 w-12 mx-auto mb-4 text-foreground/40" />
+                  <p className="text-foreground/60 mb-4">You haven&apos;t posted anything yet.</p>
+                  <Button asChild>
+                    <Link href="/community">Create a Post</Link>
+                  </Button>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
 
-      <TabsContent value="posts" className="space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>My Posts</CardTitle>
-            <CardDescription>Your contributions to the community</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {posts.length > 0 ? (
-              <div className="space-y-4">
-                {posts.map((post) => (
-                  <div key={post.id} className="p-4 border rounded-lg">
-                    <h3 className="font-semibold text-lg">{post.title}</h3>
-                    <p className="text-sm text-foreground/70 mb-2 line-clamp-2">{post.content}</p>
-                    <div className="flex items-center gap-4 text-xs text-foreground/60">
-                      <span>{post.viewCount} views</span>
-                      <span>{post.likeCount} likes</span>
-                      <span>{new Date(post.createdAt).toLocaleDateString()}</span>
+        <TabsContent value="settings" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Account Settings</CardTitle>
+              <CardDescription>Manage verification and security</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label>Email Verification</Label>
+                <div className="flex items-center justify-between p-3 border rounded-lg">
+                  <div className="flex items-center gap-3">
+                    {userProfile.emailVerified ? (
+                      <CheckCircle2 className="h-5 w-5 text-green-600" />
+                    ) : (
+                      <XCircle className="h-5 w-5 text-red-600" />
+                    )}
+                    <div>
+                      <p className="font-medium">{userProfile.email}</p>
+                      <p className="text-sm text-foreground/60">
+                        {userProfile.emailVerified ? 'Email is verified' : 'Email not verified'}
+                      </p>
                     </div>
                   </div>
-                ))}
+                  {!userProfile.emailVerified && <Button variant="outline" size="sm">Verify Email</Button>}
+                </div>
               </div>
-            ) : (
-              <div className="text-center py-8">
-                <FileText className="h-12 w-12 mx-auto mb-4 text-foreground/40" />
-                <p className="text-foreground/60 mb-4">You haven&apos;t posted anything yet.</p>
-                <Button asChild>
-                  <Link href="/community">Create a Post</Link>
+              <div className="space-y-2">
+                <Label>Phone Verification</Label>
+                <div className="flex items-center justify-between p-3 border rounded-lg">
+                  <div className="flex items-center gap-3">
+                    {userProfile.phoneVerified ? (
+                      <CheckCircle2 className="h-5 w-5 text-green-600" />
+                    ) : (
+                      <XCircle className="h-5 w-5 text-red-600" />
+                    )}
+                    <div>
+                      <p className="font-medium">{userProfile.phone || 'Not provided'}</p>
+                      <p className="text-sm text-foreground/60">
+                        {userProfile.phoneVerified ? 'Phone is verified' : 'Phone not verified'}
+                      </p>
+                    </div>
+                  </div>
+                  {!userProfile.phoneVerified && userProfile.phone && (
+                    <Button variant="outline" size="sm">Verify Phone</Button>
+                  )}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Change Password</CardTitle>
+              <CardDescription>Keep your account secure</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {!isChangingPassword ? (
+                <Button variant="outline" onClick={() => setIsChangingPassword(true)}>
+                  <Lock className="mr-2 h-4 w-4" /> Change Password
                 </Button>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </TabsContent>
-
-      <TabsContent value="settings" className="space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Account Settings</CardTitle>
-            <CardDescription>Manage verification and security</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label>Email Verification</Label>
-              <div className="flex items-center justify-between p-3 border rounded-lg">
-                <div className="flex items-center gap-3">
-                  {userProfile.emailVerified ? (
-                    <CheckCircle2 className="h-5 w-5 text-green-600" />
-                  ) : (
-                    <XCircle className="h-5 w-5 text-red-600" />
-                  )}
-                  <div>
-                    <p className="font-medium">{userProfile.email}</p>
-                    <p className="text-sm text-foreground/60">
-                      {userProfile.emailVerified ? 'Email is verified' : 'Email not verified'}
-                    </p>
+              ) : (
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="currentPassword">Current Password</Label>
+                    <div className="relative">
+                      <Input
+                        id="currentPassword"
+                        type={showPassword ? 'text' : 'password'}
+                        value={passwordForm.currentPassword}
+                        onChange={(event) => setPasswordForm({ ...passwordForm, currentPassword: event.target.value })}
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="absolute right-0 top-0 h-full px-3"
+                        onClick={() => setShowPassword((prev) => !prev)}
+                      >
+                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </Button>
+                    </div>
                   </div>
-                </div>
-                {!userProfile.emailVerified && <Button variant="outline" size="sm">Verify Email</Button>}
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Label>Phone Verification</Label>
-              <div className="flex items-center justify-between p-3 border rounded-lg">
-                <div className="flex items-center gap-3">
-                  {userProfile.phoneVerified ? (
-                    <CheckCircle2 className="h-5 w-5 text-green-600" />
-                  ) : (
-                    <XCircle className="h-5 w-5 text-red-600" />
-                  )}
-                  <div>
-                    <p className="font-medium">{userProfile.phone || 'Not provided'}</p>
-                    <p className="text-sm text-foreground/60">
-                      {userProfile.phoneVerified ? 'Phone is verified' : 'Phone not verified'}
-                    </p>
-                  </div>
-                </div>
-                {!userProfile.phoneVerified && userProfile.phone && (
-                  <Button variant="outline" size="sm">Verify Phone</Button>
-                )}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Change Password</CardTitle>
-            <CardDescription>Keep your account secure</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {!isChangingPassword ? (
-              <Button variant="outline" onClick={() => setIsChangingPassword(true)}>
-                <Lock className="mr-2 h-4 w-4" /> Change Password
-              </Button>
-            ) : (
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="currentPassword">Current Password</Label>
-                  <div className="relative">
+                  <div className="space-y-2">
+                    <Label htmlFor="newPassword">New Password</Label>
                     <Input
-                      id="currentPassword"
-                      type={showPassword ? 'text' : 'password'}
-                      value={passwordForm.currentPassword}
-                      onChange={(event) => setPasswordForm({ ...passwordForm, currentPassword: event.target.value })}
+                      id="newPassword"
+                      type="password"
+                      value={passwordForm.newPassword}
+                      onChange={(event) => setPasswordForm({ ...passwordForm, newPassword: event.target.value })}
                     />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="confirmPassword">Confirm Password</Label>
+                    <Input
+                      id="confirmPassword"
+                      type="password"
+                      value={passwordForm.confirmPassword}
+                      onChange={(event) =>
+                        setPasswordForm({ ...passwordForm, confirmPassword: event.target.value })
+                      }
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    <Button onClick={handleChangePassword} disabled={isSaving} className="flex-1">
+                      {isSaving ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Changing...
+                        </>
+                      ) : (
+                        <>
+                          <Save className="mr-2 h-4 w-4" /> Change Password
+                        </>
+                      )}
+                    </Button>
                     <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="absolute right-0 top-0 h-full px-3"
-                      onClick={() => setShowPassword((prev) => !prev)}
+                      variant="outline"
+                      onClick={() => {
+                        setIsChangingPassword(false);
+                        setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+                      }}
+                      disabled={isSaving}
                     >
-                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      <X className="mr-2 h-4 w-4" /> Cancel
                     </Button>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="newPassword">New Password</Label>
-                  <Input
-                    id="newPassword"
-                    type="password"
-                    value={passwordForm.newPassword}
-                    onChange={(event) => setPasswordForm({ ...passwordForm, newPassword: event.target.value })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="confirmPassword">Confirm Password</Label>
-                  <Input
-                    id="confirmPassword"
-                    type="password"
-                    value={passwordForm.confirmPassword}
-                    onChange={(event) =>
-                      setPasswordForm({ ...passwordForm, confirmPassword: event.target.value })
-                    }
-                  />
-                </div>
-                <div className="flex gap-2">
-                  <Button onClick={handleChangePassword} disabled={isSaving} className="flex-1">
-                    {isSaving ? (
-                      <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Changing...
-                      </>
-                    ) : (
-                      <>
-                        <Save className="mr-2 h-4 w-4" /> Change Password
-                      </>
-                    )}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      setIsChangingPassword(false);
-                      setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
-                    }}
-                    disabled={isSaving}
-                  >
-                    <X className="mr-2 h-4 w-4" /> Cancel
-                  </Button>
-                </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </TabsContent>
-    </Tabs>
-  </div>
-);
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
 }

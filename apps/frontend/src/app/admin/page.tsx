@@ -1284,17 +1284,22 @@ function FormsSection({ subadmins }: { subadmins: SubadminRecord[] }) {
       doc.text(`Generated: ${new Date().toLocaleDateString()}`, 14, 22);
       doc.text(`Total Records: ${submissions.length}`, 14, 27);
 
-      const headers = formDetails.fields.map(f => f.label);
-      const rows = submissions.map((s: any) =>
-        formDetails.fields.map(f => {
+      const headers = ['Submission Date', 'Submitted By', ...formDetails.fields.map(f => f.label)];
+      const rows = submissions.map((s: any) => {
+        const dateStr = s.createdAt ? new Date(s.createdAt).toLocaleString() : '';
+        const submitter = s.user ? `${s.user.firstName || ''} ${s.user.lastName || ''} (${s.user.email})`.trim() : 'Anonymous';
+
+        const fieldValues = formDetails.fields.map(f => {
           const val = s.data?.[f.name];
           if (Array.isArray(val)) return val.join(', ');
           if (typeof val === 'boolean') return val ? 'Yes' : 'No';
           if (val === null || val === undefined) return '';
           if (typeof val === 'object') return JSON.stringify(val);
           return String(val);
-        })
-      );
+        });
+
+        return [dateStr, submitter, ...fieldValues];
+      });
 
       autoTable(doc, {
         head: [headers],

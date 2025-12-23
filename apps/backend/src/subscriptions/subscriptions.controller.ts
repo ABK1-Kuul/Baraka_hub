@@ -9,6 +9,7 @@ import {
   Query,
   UseGuards,
   Request,
+  NotFoundException,
 } from '@nestjs/common';
 import { SubscriptionsService } from './subscriptions.service';
 import { CreateSubscriptionDto } from './dto/create-subscription.dto';
@@ -20,7 +21,7 @@ import { Roles } from '../auth/decorators/roles.decorator';
 @Controller('subscriptions')
 @UseGuards(JwtAuthGuard)
 export class SubscriptionsController {
-  constructor(private subscriptionsService: SubscriptionsService) {}
+  constructor(private subscriptionsService: SubscriptionsService) { }
 
   @Get('tiers')
   getAvailableTiers() {
@@ -28,8 +29,15 @@ export class SubscriptionsController {
   }
 
   @Get('me')
-  getMySubscription(@Request() req) {
-    return this.subscriptionsService.getUserSubscription(req.user.id);
+  async getMySubscription(@Request() req) {
+    try {
+      return await this.subscriptionsService.getUserSubscription(req.user.id);
+    } catch (error) {
+      if (error instanceof NotFoundException) {
+        return null;
+      }
+      throw error;
+    }
   }
 
   @Get('check')

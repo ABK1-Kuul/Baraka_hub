@@ -1,6 +1,12 @@
 'use client';
 
-import React, { useState, useCallback, useRef, useEffect } from 'react';
+import React, {
+    useState,
+    useCallback,
+    useRef,
+    useEffect,
+    useLayoutEffect,
+} from 'react';
 import { cn } from '@/lib/utils';
 
 interface ResizablePanelProps {
@@ -24,64 +30,106 @@ export function ResizablePanel({
 }: ResizablePanelProps) {
     const [width, setWidth] = useState(defaultWidth);
     const [isResizing, setIsResizing] = useState(false);
-    const panelRef = useRef<HTMLDivElement>(null);
-    const startXRef = useRef<number>(0);
-    const startWidthRef = useRef<number>(0);
 
-    const handleMouseDown = useCallback((e: React.MouseEvent) => {
-        e.preventDefault();
-        e.stopPropagation();
-        startXRef.current = e.clientX;
-        startWidthRef.current = width;
-        setIsResizing(true);
-    }, [width]);
+    const startXRef = useRef(0);
+    const startWidthRef = useRef(0);
+    const rafRef = useRef<number | null>(null);
 
-    const handleMouseMove = useCallback(
-        (e: MouseEvent) => {
-            if (!isResizing) return;
-            e.preventDefault();
+    /* Keep width in sync if defaultWidth changes */
+    useLayoutEffect(() => {
+        setWidth(defaultWidth);
+    }, [defaultWidth]);
 
-            const deltaX = e.clientX - startXRef.current;
-            let newWidth: number;
-
-            if (side === 'left') {
-                newWidth = startWidthRef.current + deltaX;
-            } else {
-                newWidth = startWidthRef.current - deltaX;
-            }
-
-            newWidth = Math.max(minWidth, Math.min(maxWidth, newWidth));
-            setWidth(newWidth);
-            onResize?.(newWidth);
-        },
-        [isResizing, minWidth, maxWidth, side, onResize]
+    const clamp = useCallback(
+        (value: number) => Math.max(minWidth, Math.min(maxWidth, value)),
+        [minWidth, maxWidth]
     );
 
-    const handleMouseUp = useCallback(() => {
+    const updateWidth = useCallback(
+        (clientX: number) => {
+            const delta = clientX - startXRef.current;
+            const next =
+                side === 'left'
+                    ? startWidthRef.current + delta
+                    : startWidthRef.current - delta;
+
+            const clamped = clamp(next);
+            setWidth(clamped);
+            onResize?.(clamped);
+        },
+        [side, clamp, onResize]
+    );
+
+    const onPointerDown = useCallback(
+        (e: React.PointerEvent) => {
+            e.preventDefault();
+            (e.target as HTMLElement).setPointerCapture(e.pointerId);
+
+            startXRef.current = e.clientX;
+            startWidthRef.current = width;
+            setIsResizing(true);
+        },
+        [width]
+    );
+
+    const onPointerMove = useCallback(
+        (e: PointerEvent) => {
+            if (!isResizing) return;
+
+            if (rafRef.current) return;
+
+            rafRef.current = requestAnimationFrame(() => {
+                updateWidth(e.clientX);
+                rafRef.current = null;
+            });
+        },
+        [isResizing, updateWidth]
+    );
+
+    const stopResizing = useCallback(() => {
         setIsResizing(false);
     }, []);
 
+    /* Global pointer listeners */
     useEffect(() => {
-        if (isResizing) {
-            document.addEventListener('mousemove', handleMouseMove);
-            document.addEventListener('mouseup', handleMouseUp);
-            document.body.style.cursor = 'col-resize';
-            document.body.style.userSelect = 'none';
-        }
+        if (!isResizing) return;
+
+        document.addEventListener('pointermove', onPointerMove);
+        document.addEventListener('pointerup', stopResizing);
+        document.body.style.cursor = 'col-resize';
+        document.body.style.userSelect = 'none';
 
         return () => {
-            document.removeEventListener('mousemove', handleMouseMove);
-            document.removeEventListener('mouseup', handleMouseUp);
+            document.removeEventListener('pointermove', onPointerMove);
+            document.removeEventListener('pointerup', stopResizing);
             document.body.style.cursor = '';
             document.body.style.userSelect = '';
         };
-    }, [isResizing, handleMouseMove, handleMouseUp]);
+    }, [isResizing, onPointerMove, stopResizing]);
+
+    /* Keyboard accessibility */
+    const onKeyDown = useCallback(
+        (e: React.KeyboardEvent) => {
+            const step = 10;
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                const dir =
+                    (e.key === 'ArrowRight' ? 1 : -1) * (side === 'left' ? 1 : -1);
+                const next = clamp(width + dir * step);
+                setWidth(next);
+                onResize?.(next);
+            }
+        },
+        [width, side, clamp, onResize]
+    );
 
     return (
         <div
-            ref={panelRef}
-            className={cn('relative flex-shrink-0 overflow-hidden', className)}
-            style={{ width: `${width}px` }}
+            className={cn(
+                'relative flex-shrink-0 overflow-hidden',
+                className
+            )}
+            style={{ width }}
         >
             <div className="h-full overflow-y-auto overflow-x-hidden">
                 {children}
@@ -89,11 +137,13 @@ export function ResizablePanel({
 
             {/* Resize Handle */}
             <div
-                onMouseDown={handleMouseDown}
-                onDragStart={(e) => e.preventDefault()}
-                draggable={false}
+                role="separator"
+                aria-orientation="vertical"
+                tabIndex={0}
+                onPointerDown={onPointerDown}
+                onKeyDown={onKeyDown}
                 className={cn(
-                    'absolute top-0 bottom-0 w-3 cursor-col-resize group z-20',
+                    'absolute top-0 bottom-0 w-3 z-20 cursor-col-resize group',
                     'hover:bg-amber-300/30 transition-colors',
                     isResizing && 'bg-amber-400/50',
                     side === 'left' ? '-right-1.5' : '-left-1.5'
@@ -101,8 +151,8 @@ export function ResizablePanel({
             >
                 <div
                     className={cn(
-                        'absolute top-1/2 -translate-y-1/2 w-1 h-12 rounded-full bg-amber-400',
-                        'opacity-0 group-hover:opacity-100 transition-opacity',
+                        'absolute top-1/2 -translate-y-1/2 w-1 h-12 rounded-full',
+                        'bg-amber-400 opacity-0 group-hover:opacity-100 transition-opacity',
                         isResizing && 'opacity-100 bg-amber-600',
                         side === 'left' ? 'right-1' : 'left-1'
                     )}
@@ -138,8 +188,8 @@ export function ResizableContainer({
     className,
 }: ResizableContainerProps) {
     return (
-        <div className={cn('w-full overflow-x-auto pb-2 isolate', className)}>
-            <div className="flex gap-4 min-w-full w-fit">
+        <div className={cn('w-full overflow-x-auto isolate', className)}>
+            <div className="flex min-w-full w-fit gap-4">
                 <ResizablePanel
                     defaultWidth={leftDefaultWidth}
                     minWidth={leftMinWidth}
@@ -149,7 +199,9 @@ export function ResizableContainer({
                     {leftPanel}
                 </ResizablePanel>
 
-                <div className="flex-1 min-w-[350px] overflow-hidden">{centerPanel}</div>
+                <div className="flex-1 min-w-[350px] overflow-hidden">
+                    {centerPanel}
+                </div>
 
                 <ResizablePanel
                     defaultWidth={rightDefaultWidth}
